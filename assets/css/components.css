@@ -450,9 +450,13 @@ table.standings td.pts { font-weight: 900; font-family: var(--font-display); }
   Formulario de interés ya está duplicado como .fullnav-cta dentro del
   menú desplegable, así que en pantallas estrechas se quita de aquí y
   el hueco se lo queda Mi cuenta (que no tiene ningún otro sitio).
+  Únete sí se queda visible en móvil (botón .btn-cta--unete, texto corto):
+  es la prioridad de la campaña de captación y, sin él, solo quedaba
+  accesible dentro del menú desplegable — demasiado escondido para el
+  tráfico que llega desde Instagram.
 */
 @media (max-width: 640px) {
-  .hdr .btn-cta { display: none; }
+  .hdr .btn-cta:not(.btn-cta--unete) { display: none; }
   .logo-wrap .logo-text { font-size: 10.5px; }
 }
 

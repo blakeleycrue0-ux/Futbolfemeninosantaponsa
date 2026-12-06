@@ -9,6 +9,7 @@
     "Menú": "Menu",
     "Cerrar": "Close",
     "Inicio": "Home",
+    "Únete": "Join us",
     "Plantilla": "Roster",
     "Clasificación": "Standings",
     "Galería": "Gallery",

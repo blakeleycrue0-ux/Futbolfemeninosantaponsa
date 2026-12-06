@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Únete — Fútbol Femenino Santa Ponça</title>
+<meta name="description" content="Campaña de captación 2027 del Fútbol Femenino Santa Ponça: niñas de 6 a 16 años de Santa Ponça, Calvià y alrededores. Ven a probar un entrenamiento, no hace falta experiencia.">
+<link rel="canonical" href="https://futbolfemeninosantaponsa.netlify.app/unete.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Únete — Fútbol Femenino Santa Ponça">
+<meta property="og:description" content="Niñas de 6 a 16 años de Santa Ponça, Calvià y alrededores. Ven a probar un entrenamiento, no hace falta experiencia.">
+<meta property="og:url" content="https://futbolfemeninosantaponsa.netlify.app/unete.html">
+<meta property="og:locale" content="es_ES">
+<meta name="theme-color" content="#17151b">
+<link rel="icon" type="image/png" href="assets/img/escudo-santa-ponsa.png?v=2">
+<link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png?v=2">
+<script src="assets/js/ga4.js"></script>
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  /* Estilos solo de esta página, igual que hace inscripcion.html con los
+     suyos — nada de esto toca components.css, así que no afecta a ninguna
+     otra página del sitio. */
+  .edad-card__media { aspect-ratio: 4/3; }
+  .familias-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; align-items: center; }
+  @media (max-width: 780px) { .familias-grid { grid-template-columns: 1fr; } }
+  .familias-grid .card__media { aspect-ratio: 4/3; border-radius: var(--radius-lg); }
+  .valores-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.1em; }
+  .valores-row span {
+    font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(1.3rem, 4vw, 2.4rem); letter-spacing: -0.02em; color: var(--ink);
+  }
+  .valores-row span.sep { color: var(--accent); font-weight: 400; }
+  .cita-block {
+    max-width: 760px; margin: 0 auto; text-align: center; font-family: var(--font-display);
+    font-weight: 700; font-size: clamp(1.3rem, 3.4vw, 2rem); line-height: 1.3; color: var(--ink);
+  }
+  .unete-form-wrap { max-width: 720px; margin: 0 auto; background: var(--paper); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 2.2rem; }
+  @media (max-width: 620px) { .unete-form-wrap { padding: 1.5rem; } }
+  .consent-field { display: flex; align-items: flex-start; gap: 0.7em; margin: 1.4rem 0; }
+  .consent-field input { margin-top: 0.3em; flex-shrink: 0; }
+  .consent-field label { font-size: 0.84rem; color: var(--text-on-cream-muted); font-weight: 400; text-transform: none; letter-spacing: normal; }
+  .radio-row { display: flex; gap: 1.6rem; margin-top: 0.2rem; }
+  .radio-row label { display: flex; align-items: center; gap: 0.5em; font-size: 0.86rem; font-weight: 400; text-transform: none; letter-spacing: normal; }
+  .cierre-insta { display: inline-flex; align-items: center; gap: 0.6em; color: var(--accent-light); font-weight: 700; margin-top: 1.4rem; }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<!--#include header-->
+<main id="main">
+
+  <!-- 1. HERO -->
+  <section class="hero hero--sub">
+    <div class="hero__media" aria-hidden="true"></div>
+    <div class="container hero__content">
+      <span class="hero__tag">Campaña de captación 2027</span>
+      <h1 class="hero__title">Tu historia empieza aquí.</h1>
+      <p class="hero__lede">No importa si nunca has tocado un balón. Solo necesitas ilusión y ganas de descubrirlo.</p>
+      <!-- FOTO: niña entrando al campo de fútbol de Santa Ponça, con ilusión -->
+      <a href="#formulario" class="btn btn-primary" style="margin-top:1.6rem;">Quiero probar</a>
+    </div>
+  </section>
+
+  <!-- 2. NUESTRA FORMA DE ENTENDER EL FÚTBOL -->
+  <section class="section" aria-labelledby="filosofia-heading">
+    <div class="container" style="max-width:760px;">
+      <div class="section-head sr" style="flex-direction:column;align-items:center;text-align:center;">
+        <span class="eyebrow">Nuestra filosofía</span>
+        <h2 id="filosofia-heading">Nuestra forma de entender el fútbol</h2>
+      </div>
+      <p class="sr" style="text-align:center;font-size:1.05rem;line-height:1.75;">
+        Un fútbol donde aprender es más importante que ganar. Donde equivocarse forma parte del crecimiento.
+        Donde la confianza se construye, las amistades nacen y los sueños empiezan a tomar forma.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. POR EDADES -->
+  <section class="section" aria-labelledby="edades-heading">
+    <div class="container">
+      <div class="section-head sr">
+        <div>
+          <span class="eyebrow">Para cada etapa</span>
+          <h2 id="edades-heading">Por edades</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <div class="card sr">
+          <div class="card__media edad-card__media">
+            <!-- FOTO: niñas de 6 a 8 años entrenando, ambiente distendido -->
+          </div>
+          <div class="card__body">
+            <span class="card__tag">6–8 años</span>
+            <h3 class="card__title">Donde empieza la ilusión.</h3>
+            <p class="card__meta">Diversión · Descubrimiento · Amistad</p>
+          </div>
+        </div>
+        <div class="card sr" style="transition-delay:.1s">
+          <div class="card__media edad-card__media">
+            <!-- FOTO: niñas de 9 a 12 años en un partido o entrenamiento -->
+          </div>
+          <div class="card__body">
+            <span class="card__tag">9–12 años</span>
+            <h3 class="card__title">Juega, aprende, sueña.</h3>
+            <p class="card__meta">Confianza · Pertenencia · Aprendizaje</p>
+          </div>
+        </div>
+        <div class="card sr" style="transition-delay:.2s">
+          <div class="card__media edad-card__media">
+            <!-- FOTO: jugadoras de 13 a 16 años, actitud decidida -->
+          </div>
+          <div class="card__body">
+            <span class="card__tag">13–16 años</span>
+            <h3 class="card__title">Construye tu propio futuro.</h3>
+            <p class="card__meta">Identidad · Ambición · Desarrollo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PARA LAS FAMILIAS -->
+  <section class="section" aria-labelledby="familias-heading" style="background:var(--cream-deep);">
+    <div class="container familias-grid">
+      <div class="card__media sr-l" aria-hidden="true">
+        <!-- FOTO: madre/padre y jugadora juntas en el campo o en la grada -->
+      </div>
+      <div class="sr">
+        <span class="eyebrow">Para las familias</span>
+        <h2 id="familias-heading">Formamos jugadoras. Educamos personas.</h2>
+        <p>
+          Nuestro objetivo no es solo formar buenas futbolistas, sino personas fuertes y seguras de sí mismas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VALORES -->
+  <section class="section" aria-labelledby="valores-heading">
+    <div class="container" style="text-align:center;">
+      <span class="eyebrow">Lo que nos mueve</span>
+      <h2 id="valores-heading" class="visually-hidden">Valores</h2>
+      <div class="valores-row sr">
+        <span>Creer</span><span class="sep">·</span>
+        <span>Aprender</span><span class="sep">·</span>
+        <span>Disfrutar</span><span class="sep">·</span>
+        <span>Crecer</span><span class="sep">·</span>
+        <span>Pertenecer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CITA -->
+  <section class="section">
+    <div class="container">
+      <blockquote class="cita-block sr">
+        «No todas llegarán a ser futbolistas profesionales, pero todas merecen la oportunidad de descubrir hasta dónde pueden llegar».
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 7. DATOS RÁPIDOS -->
+  <section class="section" style="background:var(--cream-deep);">
+    <div class="container">
+      <div class="stat-strip sr" style="max-width:760px;margin:0 auto;">
+        <div class="stat-item"><strong>6–16 años</strong><span>Edad</span></div>
+        <div class="stat-item"><strong>Todos los niveles</strong><span>Experiencia</span></div>
+        <div class="stat-item"><strong>Polideportivo de Santa Ponça</strong><span>Dónde</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FORMULARIO -->
+  <section class="section" id="formulario" aria-labelledby="form-heading">
+    <div class="container">
+      <div class="section-head sr" style="flex-direction:column;align-items:center;text-align:center;">
+        <span class="eyebrow">Ven a probar</span>
+        <h2 id="form-heading">Ven a probar un entrenamiento</h2>
+      </div>
+
+      <div class="unete-form-wrap sr">
+        <div id="unete-success" class="form-success" role="status">
+          ¡Gracias! Hemos recibido tus datos. Nos pondremos en contacto contigo muy pronto para concretar el entrenamiento de prueba.
+        </div>
+        <div id="unete-error" class="form-error" role="alert"></div>
+
+        <form name="unete" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" id="unete-form" novalidate>
+          <input type="hidden" name="form-name" value="unete">
+          <p style="display:none;">
+            <label>No rellenar si eres humana: <input name="bot-field"></label>
+          </p>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="u-tutor-nombre">Nombre de la madre/padre/tutor/a *</label>
+              <input type="text" id="u-tutor-nombre" name="tutor_nombre" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label for="u-tutor-telefono">Teléfono *</label>
+              <input type="tel" id="u-tutor-telefono" name="tutor_telefono" required autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="u-tutor-email">Correo electrónico *</label>
+            <input type="email" id="u-tutor-email" name="tutor_email" required autocomplete="email">
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="u-jugadora-nombre">Nombre de la niña *</label>
+              <input type="text" id="u-jugadora-nombre" name="jugadora_nombre" required autocomplete="name">
+            </div>
+            <div class="form-field">
+              <label for="u-jugadora-edad">Edad *</label>
+              <input type="number" id="u-jugadora-edad" name="jugadora_edad" min="6" max="16" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>¿Ha jugado antes al fútbol? *</label>
+            <div class="radio-row">
+              <label><input type="radio" name="ha_jugado_antes" value="si" required> Sí</label>
+              <label><input type="radio" name="ha_jugado_antes" value="no" required> No</label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="u-mensaje">Mensaje (opcional)</label>
+            <textarea id="u-mensaje" name="mensaje" rows="3"></textarea>
+          </div>
+
+          <div class="consent-field">
+            <input type="checkbox" id="u-condiciones" name="acepta_condiciones" required>
+            <label for="u-condiciones">He leído y acepto que Fútbol Femenino Santa Ponça use estos datos para ponerse en contacto conmigo, según la normativa de protección de datos. *</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="unete-submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CIERRE -->
+  <section class="section section-dark" style="text-align:center;">
+    <div class="container">
+      <h2 class="sr" style="color:var(--text-on-dark);">Ven a conocernos.<br>Ven a descubrir tu potencial.</h2>
+      <a class="cierre-insta sr" href="https://www.instagram.com/futbolfemeninosantaponsa" target="_blank" rel="noopener">
+        <svg width="20" height="20" aria-hidden="true"><use href="#icon-instagram"/></svg>
+        <span>@futbolfemeninosantaponsa</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!--#include footer-->
+<script src="assets/js/nav.js"></script>
+<script>
+(function () {
+  const form = document.getElementById("unete-form");
+  const successEl = document.getElementById("unete-success");
+  const errorEl = document.getElementById("unete-error");
+  const submitBtn = document.getElementById("unete-submit");
+
+  function encode(data) {
+    return Object.keys(data).map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(data[k])).join("&");
+  }
+
+  form.addEventListener("submit", function (evt) {
+    evt.preventDefault();
+    successEl.style.display = "none";
+    errorEl.style.display = "none";
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Enviando…";
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: encode(data),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("status " + res.status);
+        form.reset();
+        form.style.display = "none";
+        successEl.style.display = "block";
+        successEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .catch(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Enviar";
+        errorEl.textContent = "No se ha podido enviar el formulario: inténtalo de nuevo en unos minutos, o llámanos al 676 04 01 11.";
+        errorEl.style.display = "block";
+        errorEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+  });
+})();
+</script>
+<script src="assets/js/search.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+</body>
+</html>

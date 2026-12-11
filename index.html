@@ -171,7 +171,7 @@
         <p class="h-hero-desc">Un proyecto serio de fútbol femenino en Mallorca. Formamos, competimos y abrimos puertas reales en el deporte.</p>
         <div class="h-hero-cta" style="display:flex;flex-wrap:wrap;gap:14px;">
           <a href="unete.html" class="btn btn-primary">Únete al equipo</a>
-          <a href="#noticias" class="btn btn-ghost-light">Ver noticias</a>
+          <a href="#partidos" class="btn btn-ghost-light">Ver partidos</a>
         </div>
         <div class="h-hero-stats">
           <div class="h-hero-stat"><strong id="stat-equipos">4</strong><span>Equipos</span></div>
@@ -281,11 +281,13 @@
     </a>
   </div>
 
+  <!-- OCULTO (el club no usa esta sección) — no borrar
   <section class="news-sec-v2" id="noticias">
     <div class="sr-l tag-line">Actualidad</div>
     <h2 class="big-title-v2 sr" style="color:var(--ink);">Noticias</h2>
     <div class="news-grid-v2 sr" id="newsGrid"></div>
   </section>
+  -->
 
   <section class="sponsors-sec-v2">
     <div class="sr-l tag-line">Hacen posible el club</div>
@@ -455,11 +457,11 @@ function countUp(el, target, suffix) {
   document.getElementById("destacadoModalBackdrop").addEventListener("click", cerrarDestacadoModal);
 
   // Si no hay destacado ocupando el aviso emergente, invitamos a iniciar
-  // sesión a quien entra sin cuenta: hay contenido (vídeos de partidos,
-  // noticias completas) que solo ven las socias y socios.
+  // sesión a quien entra sin cuenta: hay contenido (vídeos de partidos)
+  // que solo ven las socias y socios.
   if (!hayDestacado && !(await SPFC_SOCIOS.haySesion())) {
     SPFC_SOCIOS.mostrarModal(
-      "Como socia o socio puedes ver los vídeos completos de los partidos y leer todas las noticias del club. Crear tu cuenta es gratis y solo lleva un minuto."
+      "Como socia o socio puedes ver los vídeos completos de los partidos. Crear tu cuenta es gratis y solo lleva un minuto."
     );
   }
 
@@ -544,24 +546,6 @@ function countUp(el, target, suffix) {
   }
   renderPartidos();
   setInterval(renderPartidos, 60000);
-
-  /* News */
-  const noticias = await SPFC_DATA.news(3);
-  const newsGrid = document.getElementById("newsGrid");
-  newsGrid.innerHTML = noticias.length
-    ? noticias.map((n) => `
-      <a class="nc" href="noticia.html?id=${n.id}">
-        <span class="nc-gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Exclusivo socias</span>
-        ${n.imagen_url
-          ? `<img class="nc-img" src="${n.imagen_url}" alt="${escapeHtml(n.titulo)}" loading="lazy">`
-          : `<div class="nc-img nc-img-fallback"><img src="assets/img/escudo-santa-ponsa.png" alt=""></div>`}
-        <div class="nc-body">
-          <span class="nc-eq">${spfcFormatDate(n.fecha)}</span>
-          <div class="nc-title">${escapeHtml(n.titulo)}</div>
-          <div class="nc-desc">${escapeHtml(n.resumen || "")}</div>
-        </div>
-      </a>`).join("")
-    : `<p style="padding:24px;color:var(--text-on-cream-muted);">Todavía no hay noticias publicadas.</p>`;
 
   /* En directo — activado a mano desde el panel al retransmitir con la
      cámara Falcon. Deja de mostrarse solo pasadas unas horas, por si se

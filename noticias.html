@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noticias — Fútbol Femenino Santa Ponça</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Toda la actualidad del Fútbol Femenino Santa Ponça: crónicas de partidos, novedades del club, cantera y avisos para socias y aficionados.">
 <link rel="canonical" href="https://futbolfemeninosantaponsa.netlify.app/noticias.html">
 <meta property="og:type" content="website">
@@ -67,6 +68,11 @@
 <script src="assets/js/nav.js"></script>
 <script>
 (async function () {
+  // OCULTO (el club no usa esta sección): se redirige antes de pedir
+  // ningún dato — no borrar el resto del fichero, solo quitar este
+  // return si se pide reactivarla.
+  location.replace("index.html");
+  return;
   function escapeHtml(str) {
     return String(str == null ? "" : str).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];

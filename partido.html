@@ -560,9 +560,10 @@
   if (tabs.length) activarTab(tabs[0].id);
 
   // -------------------------------------------------------------------------
-  // Galería
+  // Galería — OCULTO (el club no usa esta sección): no borrar, solo quitar
+  // este "if (false)" si se pide reactivarla.
   // -------------------------------------------------------------------------
-  try {
+  if (false) try {
     const items = await SPFC_DATA.gallery(match.id);
     if (items && items.length) {
       const gallerySection = document.getElementById("gallery-section");

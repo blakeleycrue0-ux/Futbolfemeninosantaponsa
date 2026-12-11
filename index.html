@@ -52,10 +52,11 @@
   .h-hero-megatitle span { display: block; }
   .h-hero-megatitle .accent { color: var(--accent); }
   .h-hero-photo {
-    position: absolute; z-index: 1; right: -1%; bottom: 0; height: 86%;
-    display: flex; align-items: flex-end; pointer-events: none;
+    position: relative; z-index: 1; margin: 30px var(--gutter) 0;
+    border-radius: 18px; overflow: hidden; border: 1px solid rgba(244,240,232,0.14);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.45);
   }
-  .h-hero-photo img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 40px 90px rgba(0,0,0,0.6)); transform: translateY(var(--parallax, 0px)); }
+  .h-hero-photo img { display: block; width: 100%; height: auto; max-height: 54vh; object-fit: cover; transform: translateY(var(--parallax, 0px)); }
   .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 480px; margin-top: 36px; }
   .h-hero-desc { color: var(--text-on-dark-muted); font-size: 1rem; line-height: 1.65; margin: 0 0 26px; }
   .h-hero-stats { display: flex; gap: clamp(22px, 5vw, 48px); margin-top: 44px; flex-wrap: wrap; }
@@ -70,7 +71,8 @@
   @media (max-width: 860px) {
     .h-hero-top { padding: 112px 0 48px; }
     .h-hero-megatitle { font-size: clamp(30px, 10.5vw, 70px); }
-    .h-hero-photo { position: relative; height: 40vh; width: 100%; justify-content: center; margin: 16px 0 6px; z-index: 0; right: auto; }
+    .h-hero-photo { margin: 18px var(--gutter) 0; }
+    .h-hero-photo img { max-height: 42vh; }
     .h-hero-content { max-width: none; margin-top: 18px; }
     .h-hero-scroll { display: none; }
   }
@@ -164,8 +166,8 @@
         <span>Femenino</span>
         <span class="accent">Santa Ponça</span>
       </h1>
-      <div class="h-hero-photo" id="heroPhoto" aria-hidden="true">
-        <img src="assets/img/home/jugadora-remate.png" alt="" loading="eager">
+      <div class="h-hero-photo" id="heroPhoto">
+        <img src="assets/img/home/equipo-foto.jpg" alt="Equipo del Fútbol Femenino Santa Ponça" loading="eager">
       </div>
       <div class="h-hero-content">
         <p class="h-hero-desc">Un proyecto serio de fútbol femenino en Mallorca. Formamos, competimos y abrimos puertas reales en el deporte.</p>

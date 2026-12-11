@@ -757,7 +757,7 @@ a.contact-card__value:hover { color: var(--accent-dark); }
 
 /* ─── Sponsors wall (muro de patrocinadores: fondo liso, logos sin caja) ─── */
 .sponsors-sec-v2, .sponsors-wall {
-  background: linear-gradient(rgba(249,246,255,0.72), rgba(249,246,255,0.72)), url('../img/texture/gradiente-lila.jpg') center/cover no-repeat;
+  background: var(--paper);
   padding: 90px var(--gutter); position: relative; overflow: hidden;
   border-top: 1px solid rgba(10,10,10,0.08); border-bottom: 1px solid rgba(10,10,10,0.08);
 }

@@ -20,32 +20,60 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/ticketing.css">
 <style>
-  /* Hero de portada: fondo enviado por la usuaria, tal cual — se extiende
-     hasta cubrir también las estadísticas (5/20+/1ª) para que no haya un
-     corte duro a blanco justo debajo del hero. */
+  /* Hero de portada v2: fondo oscuro con foto real recortada de una
+     jugadora (sin fondo, de espaldas — no identifica a nadie por nombre)
+     en vez del fondo de foto plano de antes. El resplandor del color de
+     marca detrás da profundidad sin inventar ningún dato ni foto. */
   .h-hero {
     position: relative;
-    background: url('assets/img/hero-bg.jpg') center top / cover no-repeat;
+    background: var(--ink);
+    overflow: hidden;
   }
-  .h-hero-top { min-height: 92svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 64px; }
-  .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 1180px; }
+  .h-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 55% at 82% 28%, rgba(168,85,247,0.32), transparent 72%),
+      radial-gradient(ellipse 50% 40% at 6% 95%, rgba(168,85,247,0.14), transparent 70%);
+  }
+  .h-hero-top { min-height: 92svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 64px; position: relative; }
+  .h-hero-photo {
+    position: absolute; right: 2%; bottom: 0; height: 100%; width: 56%; z-index: 1;
+    display: flex; align-items: flex-end; justify-content: center; pointer-events: none;
+  }
+  .h-hero-photo img { height: 94%; width: auto; max-width: none; filter: drop-shadow(0 30px 70px rgba(0,0,0,0.55)); }
+  @media (max-width: 860px) {
+    .h-hero-photo { position: relative; width: 100%; height: 38vh; right: auto; margin: 28px 0 -10px; }
+    .h-hero-photo img { height: 100%; }
+  }
+  .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 600px; }
   .h-hero-title {
     font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
-    line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(44px, 11vw, 128px);
-    color: var(--ink); margin: 0; white-space: nowrap;
+    line-height: 0.88; letter-spacing: -0.03em; font-size: clamp(44px, 9.5vw, 110px);
+    color: var(--text-on-dark); margin: 0;
   }
-  .h-hero-title .hollow { color: transparent; -webkit-text-stroke: 1.5px rgba(10,10,10,0.4); display: block; }
-  .h-hero-title .accent { color: var(--accent-dark); display: block; }
-  .h-hero-desc { max-width: 460px; color: var(--ink-soft); font-size: 1rem; line-height: 1.65; margin: 22px 0 0; }
+  .h-hero-title .hollow { color: transparent; -webkit-text-stroke: 1.5px rgba(244,240,232,0.45); display: block; }
+  .h-hero-title .accent { color: var(--accent); display: block; }
+  .h-hero-desc { max-width: 440px; color: var(--text-on-dark-muted); font-size: 1rem; line-height: 1.65; margin: 22px 0 0; }
   .h-hero-cta { margin-top: 30px; }
   .h-hero-scroll {
     position: absolute; right: var(--gutter); bottom: 36px; z-index: 2;
     writing-mode: vertical-rl; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: rgba(10,10,10,0.4); display: flex; align-items: center; gap: 10px;
+    color: rgba(244,240,232,0.4); display: flex; align-items: center; gap: 10px;
   }
-  .h-hero-scroll::after { content: ""; width: 1px; height: 50px; background: rgba(10,10,10,0.3); }
+  .h-hero-scroll::after { content: ""; width: 1px; height: 50px; background: rgba(244,240,232,0.3); }
   @media (max-width: 640px) { .h-hero-scroll { display: none; } }
-  .h-hero .stats-sec { background: transparent; border-bottom: none; }
+  .h-hero .stats-sec {
+    background: transparent; border-bottom: none; position: relative; z-index: 2;
+  }
+  .h-hero .stats-sec .stat-cell { border-right-color: rgba(244,240,232,0.14); }
+  .h-hero .stats-sec .stat-cell strong { color: var(--text-on-dark); }
+  .h-hero .stats-sec .stat-cell span { color: var(--text-on-dark-muted); }
+
+  /* "Más que fútbol": foto real de celebración del equipo encima de las
+     tarjetas numeradas, en la misma franja oscura que ya existía. */
+  .about-right-photo { grid-column: 1 / -1; height: 260px; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .about-right-photo img { height: 112%; width: auto; max-width: 100%; object-fit: contain; }
+  @media (max-width: 640px) { .about-right-photo { height: 200px; } }
 
   .destacado-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .destacado-modal-backdrop { position: absolute; inset: 0; background: rgba(10,10,10,0.82); }
@@ -104,6 +132,9 @@
 
   <section class="h-hero">
     <div class="h-hero-top">
+      <div class="h-hero-photo" aria-hidden="true">
+        <img src="assets/img/home/jugadora-remate.png" alt="" loading="eager">
+      </div>
       <div class="h-hero-content">
         <h1 class="h-hero-title">
           <span>Femenino</span>
@@ -113,7 +144,7 @@
         <p class="h-hero-desc">Un proyecto serio de fútbol femenino en Mallorca. Formamos, competimos y abrimos puertas reales en el deporte.</p>
         <div class="h-hero-cta" style="display:flex;flex-wrap:wrap;gap:14px;">
           <a href="unete.html" class="btn btn-primary">Únete al equipo</a>
-          <a href="#noticias" class="btn btn-outline">Ver noticias</a>
+          <a href="#noticias" class="btn btn-ghost-light">Ver noticias</a>
         </div>
       </div>
       <span class="h-hero-scroll">Scroll</span>
@@ -166,6 +197,7 @@
         </a>
       </div>
       <div class="about-right">
+        <div class="about-right-photo sr" aria-hidden="true"><img src="assets/img/home/celebracion-huddle.png" alt=""></div>
         <div class="pc sr"><div class="pc-n">01</div><h3>Formación</h3><p>Metodología profesional adaptada a cada categoría, con entrenadores cualificados.</p></div>
         <div class="pc sr" style="transition-delay:.1s"><div class="pc-n">02</div><h3>Competición</h3><p>Competimos en categorías federadas de las Illes Balears, con ambición de seguir creciendo.</p></div>
         <div class="pc sr" style="transition-delay:.2s"><div class="pc-n">03</div><h3>Comunidad</h3><p>Somos una familia. Valores del deporte dentro y fuera del campo.</p></div>

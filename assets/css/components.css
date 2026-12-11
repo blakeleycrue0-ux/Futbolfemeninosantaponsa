@@ -352,6 +352,11 @@ table.standings td.pts { font-weight: 900; font-family: var(--font-display); }
 .footer-social { display: flex; gap: 0.7rem; margin-top: 1rem; }
 .footer-social a { width: 38px; height: 38px; border-radius: 50%; background: rgba(244,240,232,0.06); border: 1px solid rgba(244,240,232,0.16); display: flex; align-items: center; justify-content: center; padding: 0; transition: background 0.25s, border-color 0.25s; }
 .footer-social a:hover { background: var(--accent); border-color: var(--accent); }
+.footer-sponsors { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.8rem 0; border-bottom: 1px solid rgba(244,240,232,0.08); }
+.footer-sponsors__label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-on-dark-muted); }
+.footer-sponsors .sponsor-strip { gap: 1rem; }
+.footer-sponsors .sponsor-strip a { width: 116px; height: 52px; padding: 0.4rem 0.8rem; }
+.footer-sponsors .sponsor-strip img { max-height: 28px; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 1.6rem; font-size: 0.76rem; flex-wrap: wrap; gap: 0.8rem; }
 .footer-bottom__brand { display: inline-flex; align-items: center; gap: 0.6rem; }
 .footer-bottom__brand img { width: 20px; height: 20px; object-fit: contain; }

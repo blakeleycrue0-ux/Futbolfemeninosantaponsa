@@ -19,20 +19,41 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <style>
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
-  .contact-cards { margin-bottom: 2rem; }
-  .contact-social { display: flex; gap: 0.8rem; margin-top: 0.6rem; }
+  .contact-grid-v2 { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2.6rem; align-items: start; }
+  @media (max-width: 860px) { .contact-grid-v2 { grid-template-columns: 1fr; } }
+
+  .contact-panel { position: relative; overflow: hidden; background: var(--ink); border-radius: var(--radius-lg); padding: 2.2rem; }
+  .contact-panel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(244,240,232,0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 70% at 100% 0%, #000 0%, transparent 75%);
+  }
+  .contact-panel .contact-cards { position: relative; z-index: 1; gap: 10px; }
+  .contact-panel .contact-card { background: rgba(244,240,232,0.05); border-left-color: var(--accent); }
+  .contact-panel .contact-card:hover { background: rgba(244,240,232,0.1); border-left-color: var(--accent-light); }
+  .contact-panel .contact-card__icon { background: var(--accent); color: #fff; }
+  .contact-panel .contact-card__label { color: var(--accent-light); }
+  .contact-panel .contact-card__value { color: var(--text-on-dark); }
+  .contact-panel .contact-card:hover .contact-card__value { color: #fff; }
+  .contact-panel .contact-card__desc { color: var(--text-on-dark-muted); }
+  .contact-panel .contact-card__mark { opacity: 0.06; }
+
+  .contact-panel__social { position: relative; z-index: 1; margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid rgba(244,240,232,0.12); }
+  .contact-panel__social .eyebrow { color: var(--accent-light); }
+  .contact-social { display: flex; gap: 0.7rem; margin-top: 0.7rem; }
   .contact-social a {
-    width: 44px; height: 44px; border-radius: var(--radius-md); background: var(--ink); color: var(--accent-light);
+    width: 42px; height: 42px; border-radius: var(--radius-md); background: rgba(244,240,232,0.08); color: var(--text-on-dark);
     display: flex; align-items: center; justify-content: center; transition: background 0.25s, color 0.25s, transform 0.25s;
   }
   .contact-social a:hover { background: var(--accent); color: #fff; transform: translateY(-3px); }
-  .map-wrap { position: relative; width: 100%; padding-bottom: 66%; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid rgba(10,10,10,0.1); box-shadow: var(--shadow-md); filter: grayscale(0.4); transition: filter 0.4s; }
+
+  .contact-side { display: flex; flex-direction: column; gap: 1.1rem; }
+  .map-wrap { position: relative; width: 100%; padding-bottom: 62%; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid rgba(10,10,10,0.1); box-shadow: var(--shadow-md); filter: grayscale(0.4); transition: filter 0.4s; }
   .map-wrap:hover { filter: grayscale(0); }
   .map-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .press-note { position: relative; background: var(--cream-deep); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1.5rem 1.8rem; margin-top: 1.4rem; }
-  .press-note p { margin: 0; font-size: 0.92rem; color: var(--text-on-cream); }
+  .press-note { position: relative; background: var(--cream-deep); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1.2rem 1.5rem; }
+  .press-note p { margin: 0; font-size: 0.88rem; color: var(--text-on-cream); }
   .contact-form-sec { position: relative; overflow: hidden; }
   .contact-form-sec::before {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -67,8 +88,8 @@
         </div>
       </div>
 
-      <div class="contact-grid">
-        <div>
+      <div class="contact-grid-v2">
+        <div class="contact-panel">
           <div class="contact-cards">
             <div class="contact-card">
               <span class="contact-card__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.6"/></svg></span>
@@ -100,24 +121,28 @@
             </div>
           </div>
 
-          <span class="eyebrow" style="margin-top:0.5rem; display:inline-block;">Síguenos</span>
-          <div class="contact-social">
-            <a href="https://www.instagram.com/futbolfemeninosantaponsa" target="_blank" rel="noopener" aria-label="Instagram del club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
-            <a href="https://www.facebook.com/share/1Dvj7rrSd6/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook del club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 8.5h2.5V5H15c-2.2 0-4 1.8-4 4v2H9v3.5h2V22h3.5v-7.5H17l.5-3.5h-3V9c0-.6.4-1 1-1z" fill="currentColor"/></svg></a>
-            <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube del club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5l5 2.5-5 2.5V9.5z" fill="currentColor"/></svg></a>
+          <div class="contact-panel__social">
+            <span class="eyebrow">Síguenos</span>
+            <div class="contact-social">
+              <a href="https://www.instagram.com/futbolfemeninosantaponsa" target="_blank" rel="noopener" aria-label="Instagram del club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+              <a href="https://www.facebook.com/share/1Dvj7rrSd6/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook del club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 8.5h2.5V5H15c-2.2 0-4 1.8-4 4v2H9v3.5h2V22h3.5v-7.5H17l.5-3.5h-3V9c0-.6.4-1 1-1z" fill="currentColor"/></svg></a>
+              <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube del club"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5l5 2.5-5 2.5V9.5z" fill="currentColor"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-side">
+          <div class="map-wrap">
+            <iframe src="https://www.google.com/maps?q=Santa%20Pon%C3%A7a%2C%20Calvi%C3%A0%2C%20Mallorca&output=embed" title="Mapa de ubicación aproximada en Santa Ponça, Calvià" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
 
           <div class="press-note">
             <p><strong>Prensa:</strong> si eres periodista o medio de comunicación y quieres solicitar una entrevista, acreditación o material gráfico del club, escríbenos a <a href="mailto:ffsp2026@gmail.com?subject=Prensa%20-%20Futbol%20Femenino%20Santa%20Ponsa">ffsp2026@gmail.com</a> y te responderemos lo antes posible.</p>
           </div>
 
-          <div class="press-note" style="margin-top:0.9rem;">
+          <div class="press-note">
             <p><strong>¿Problemas técnicos con la web?</strong> Si algo no funciona bien (el formulario, el pago, el acceso al panel del club…), llama al <a href="tel:+34630455607">630 45 56 07</a>.</p>
           </div>
-        </div>
-
-        <div class="map-wrap">
-          <iframe src="https://www.google.com/maps?q=Santa%20Pon%C3%A7a%2C%20Calvi%C3%A0%2C%20Mallorca&output=embed" title="Mapa de ubicación aproximada en Santa Ponça, Calvià" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </div>

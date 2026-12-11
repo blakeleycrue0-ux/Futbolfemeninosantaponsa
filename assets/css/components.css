@@ -496,16 +496,16 @@ table.standings td.pts { font-weight: 900; font-family: var(--font-display); }
   position: fixed; inset: 0; z-index: 490; background: var(--dark);
   clip-path: inset(0 0 100% 0); transition: clip-path 0.7s var(--ease-out);
   display: flex; flex-direction: column; justify-content: center;
-  padding: 100px 40px 40px; overflow-y: auto;
+  padding: 90px 40px 30px; overflow-y: auto;
 }
 .fullnav.open { clip-path: inset(0 0 0% 0); }
-.fullnav-links { display: grid; grid-template-columns: 1fr; gap: 0; margin-bottom: 2rem; }
+.fullnav-links { display: grid; grid-template-columns: 1fr; gap: 0; margin-bottom: 1.4rem; }
 @media (min-width: 720px) { .fullnav-links { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
 .fullnav-link {
-  font-family: var(--font-display); font-size: clamp(17px,2.6vw,21px); font-weight: 700; letter-spacing: -0.01em;
+  font-family: var(--font-display); font-size: clamp(15px,2.3vw,19px); font-weight: 700; letter-spacing: -0.01em;
   color: var(--text-on-dark);
   text-decoration: none; text-transform: none; line-height: 1.2;
-  display: block; padding: 13px 0; border-bottom: 1px solid rgba(244,240,232,0.1);
+  display: block; padding: 9px 0; border-bottom: 1px solid rgba(244,240,232,0.1);
   transform: translateX(-24px); opacity: 0;
   transition: color 0.3s, transform 0.5s var(--ease), opacity 0.5s;
 }
@@ -513,11 +513,11 @@ table.standings td.pts { font-weight: 900; font-family: var(--font-display); }
 .fullnav-link:hover, .fullnav-link[aria-current="page"] { color: var(--accent-light); }
 .fullnav-link[hidden] { display: none; } /* .fullnav-link ya trae display:block, que si no se pisa gana al estilo por defecto de [hidden] */
 .fullnav-account {
-  display: flex; flex-direction: column; gap: 0; margin: -0.5rem 0 1.6rem;
-  border-top: 1px solid rgba(244,240,232,0.14); padding-top: 0.4rem;
+  display: flex; flex-direction: column; gap: 0; margin: -0.5rem 0 1.1rem;
+  border-top: 1px solid rgba(244,240,232,0.14); padding-top: 0.3rem;
 }
 .fullnav-account .fullnav-link--sm {
-  font-size: 15px; font-weight: 600; padding: 10px 0; color: var(--accent-light);
+  font-size: 14px; font-weight: 600; padding: 7px 0; color: var(--accent-light);
   border-bottom: 1px solid rgba(244,240,232,0.08);
 }
 /* data-logout es un <button>, no un <a> — se resetea el estilo nativo para
@@ -531,14 +531,14 @@ button.fullnav-link {
   display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
   font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   background: var(--accent); color: #fff; text-decoration: none;
-  padding: 15px 28px; border-radius: var(--radius-sm);
+  padding: 13px 26px; border-radius: var(--radius-sm);
   transform: translateY(16px); opacity: 0;
   transition: transform 0.5s 0.15s var(--ease), opacity 0.5s 0.15s, background 0.3s;
 }
 .fullnav.open .fullnav-cta { transform: translateY(0); opacity: 1; }
 .fullnav-cta:hover { background: var(--accent-dark); }
 .fullnav-foot {
-  margin-top: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  margin-top: 22px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
   transform: translateY(20px); opacity: 0; transition: transform 0.5s 0.3s, opacity 0.5s 0.3s;
 }
 .fullnav.open .fullnav-foot { transform: translateY(0); opacity: 1; }

@@ -52,11 +52,10 @@
   .h-hero-megatitle span { display: block; }
   .h-hero-megatitle .accent { color: var(--accent); }
   .h-hero-photo {
-    position: relative; z-index: 1; margin: 30px var(--gutter) 0;
-    border-radius: 18px; overflow: hidden; border: 1px solid rgba(244,240,232,0.14);
-    box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+    position: absolute; z-index: 1; right: -1%; bottom: 0; height: 86%;
+    display: flex; align-items: flex-end; pointer-events: none;
   }
-  .h-hero-photo img { display: block; width: 100%; height: auto; max-height: 54vh; object-fit: cover; transform: translateY(var(--parallax, 0px)); }
+  .h-hero-photo img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 40px 90px rgba(0,0,0,0.6)); transform: translateY(var(--parallax, 0px)); }
   .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 480px; margin-top: 36px; }
   .h-hero-desc { color: var(--text-on-dark-muted); font-size: 1rem; line-height: 1.65; margin: 0 0 26px; }
   .h-hero-stats { display: flex; gap: clamp(22px, 5vw, 48px); margin-top: 44px; flex-wrap: wrap; }
@@ -71,8 +70,7 @@
   @media (max-width: 860px) {
     .h-hero-top { padding: 112px 0 48px; }
     .h-hero-megatitle { font-size: clamp(30px, 10.5vw, 70px); }
-    .h-hero-photo { margin: 18px var(--gutter) 0; }
-    .h-hero-photo img { max-height: 42vh; }
+    .h-hero-photo { position: relative; height: 40vh; width: 100%; justify-content: center; margin: 16px 0 6px; z-index: 0; right: auto; }
     .h-hero-content { max-width: none; margin-top: 18px; }
     .h-hero-scroll { display: none; }
   }
@@ -90,8 +88,7 @@
   .chapters-sec .tag-line { color: rgba(244,240,232,0.35); }
   .chapters-sec .big-title-v2 { color: var(--text-on-dark); margin-bottom: 0; }
   .chapters-head { position: relative; z-index: 1; margin-bottom: clamp(40px, 7vw, 70px); }
-  .chapters-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 6vw, 70px); align-items: center; }
-  @media (max-width: 900px) { .chapters-grid { grid-template-columns: 1fr; } }
+  .chapters-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; max-width: 640px; gap: clamp(32px, 6vw, 70px); align-items: center; }
   .chapter-row { display: flex; align-items: baseline; gap: clamp(14px, 3vw, 28px); padding: clamp(18px, 3vw, 28px) 0; border-bottom: 1px solid rgba(244,240,232,0.1); transition: padding-left 0.35s var(--ease); }
   .chapter-row:first-child { padding-top: 0; }
   .chapter-row:hover { padding-left: 14px; }
@@ -99,9 +96,6 @@
   .chapter-row:hover .chapter-num { color: var(--accent); }
   .chapter-body h3 { font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.7rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; margin: 0 0 8px; }
   .chapter-body p { font-size: 0.88rem; line-height: 1.65; color: rgba(244,240,232,0.45); margin: 0; max-width: 46ch; }
-  .chapters-photo { position: relative; z-index: 1; aspect-ratio: 3/4; display: flex; align-items: flex-end; justify-content: center; }
-  .chapters-photo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5)); }
-  @media (max-width: 900px) { .chapters-photo { aspect-ratio: 16/10; order: -1; } }
   .chapters-sec .conocer-link { position: relative; z-index: 1; color: var(--text-on-dark); border-color: rgba(244,240,232,0.4); margin-top: clamp(36px, 6vw, 56px); }
   .chapters-sec .conocer-link:hover { color: var(--accent-light); border-color: var(--accent-light); }
 
@@ -166,8 +160,8 @@
         <span>Femenino</span>
         <span class="accent">Santa Ponça</span>
       </h1>
-      <div class="h-hero-photo" id="heroPhoto">
-        <img src="assets/img/home/equipo-foto.jpg" alt="Equipo del Fútbol Femenino Santa Ponça" loading="eager">
+      <div class="h-hero-photo" id="heroPhoto" aria-hidden="true">
+        <img src="assets/img/home/celebracion-huddle.png" alt="" loading="eager">
       </div>
       <div class="h-hero-content">
         <p class="h-hero-desc">Un proyecto serio de fútbol femenino en Mallorca. Formamos, competimos y abrimos puertas reales en el deporte.</p>
@@ -240,9 +234,6 @@
             Conocer más
             <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-        </div>
-        <div class="chapters-photo sr-l" aria-hidden="true">
-          <img src="assets/img/home/celebracion-huddle.png" alt="">
         </div>
       </div>
     </div>

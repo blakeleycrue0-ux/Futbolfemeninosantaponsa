@@ -20,30 +20,29 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <style>
-  .player-profile--photo {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 2.5rem;
-    align-items: start;
+  .player-hero { position: relative; background: var(--ink); overflow: hidden; padding: 140px 0 60px; }
+  .player-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse 55% 60% at 85% 10%, rgba(168,85,247,0.28), transparent 70%);
   }
-  @media (max-width: 780px) {
-    .player-profile--photo { grid-template-columns: 1fr; }
+  .player-hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient(rgba(244,240,232,0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 0%, transparent 85%);
   }
-  .player-profile__photo {
-    aspect-ratio: 3/4;
-    border-radius: var(--radius-lg);
-    border: 1px solid rgba(10,10,10,0.1);
-    position: relative;
-    overflow: hidden;
-  }
+  .player-hero__inner { position: relative; z-index: 1; }
+  .back-link--light { color: var(--text-on-dark-muted); }
+  .back-link--light:hover { color: var(--accent-light); }
+  .player-hero__row { display: flex; align-items: flex-end; gap: 24px; margin-top: 28px; flex-wrap: wrap; }
+  .player-hero__num { font-family: var(--font-display); font-weight: 900; font-size: clamp(70px,14vw,160px); line-height: 0.85; color: var(--accent); letter-spacing: -0.03em; }
+  .player-hero__id .eyebrow { color: var(--accent-light); }
+  .player-hero__name { font-family: var(--font-display); font-weight: 900; font-size: clamp(32px,6vw,64px); color: var(--text-on-dark); letter-spacing: -0.02em; line-height: 1; margin: 0.2em 0 0; text-transform: uppercase; }
+
+  .player-profile--photo { display: grid; grid-template-columns: 320px 1fr; gap: 2.5rem; align-items: start; }
+  @media (max-width: 780px) { .player-profile--photo { grid-template-columns: 1fr; } }
+  .player-profile__photo { aspect-ratio: 3/4; border-radius: var(--radius-lg); border: 1px solid rgba(10,10,10,0.1); position: relative; overflow: hidden; }
   .player-profile__photo img { width: 100%; height: 100%; object-fit: cover; }
-  .player-profile__header { display: flex; align-items: center; gap: 1.1rem; }
-  .player-profile__number {
-    font-family: var(--font-display); font-weight: 900; font-size: 3rem; line-height: 1;
-    color: var(--accent-dark);
-  }
-  .player-profile__pos { margin-top: 0.3em; }
-  .player-profile__name { margin: 0.3em 0 1rem; }
   .player-profile__bio { color: var(--text-on-cream-muted); max-width: 60ch; margin-bottom: 2rem; }
   .player-stats-table { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 0.9rem; }
   .player-stats-table th, .player-stats-table td { text-align: left; padding: 0.6em 0.8em; border-bottom: 1px solid rgba(10,10,10,0.08); }
@@ -56,10 +55,22 @@
 <!--#include header-->
 <main id="main">
 
-  <section class="section" aria-labelledby="jugadora-heading" style="padding-top: 7.5rem;">
-    <div class="container">
-      <a href="plantilla.html" class="back-link">← Volver a la plantilla</a>
+  <section class="player-hero">
+    <div class="container player-hero__inner">
+      <a href="plantilla.html" class="back-link back-link--light">← Volver a la plantilla</a>
+      <div class="player-hero__row">
+        <span class="player-hero__num" id="jugadoraNum">–</span>
+        <div class="player-hero__id">
+          <span class="eyebrow" id="jugadoraPos">Jugadora</span>
+          <h1 class="player-hero__name" id="jugadoraNombre">Cargando…</h1>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" aria-labelledby="jugadora-heading">
+    <div class="container">
+      <h2 id="jugadora-heading" class="visually-hidden">Ficha de la jugadora</h2>
       <div id="jugadora-content">
         <p class="empty-state">Cargando ficha de la jugadora…</p>
       </div>
@@ -77,19 +88,16 @@
 <script src="assets/js/nav.js"></script>
 <script>
 (async function () {
-  // OCULTO (privacidad de menores): esta ficha mostraba nombre, foto,
-  // goles y tarjetas de una jugadora concreta sin ningún control de
-  // acceso. Se redirige antes de pedir ningún dato — no borrar el resto
-  // del fichero, solo quitar este return si se pide reactivarlo. La ficha
-  // de partido (partido.html) no se toca: ahí sí se puede ver la
-  // alineación.
-  location.replace("equipos.html");
-  return;
-
   const content = document.getElementById("jugadora-content");
   const id = new URLSearchParams(location.search).get("id");
 
+  const numEl = document.getElementById("jugadoraNum");
+  const posEl = document.getElementById("jugadoraPos");
+  const nameEl = document.getElementById("jugadoraNombre");
+
   if (!id) {
+    nameEl.textContent = "Jugadora no encontrada";
+    posEl.textContent = "";
     content.innerHTML = `
       <p class="empty-state">No se ha indicado ninguna jugadora.</p>
       <p style="text-align:center;"><a href="plantilla.html" class="btn btn-primary">Ver plantilla</a></p>`;
@@ -104,6 +112,8 @@
   }
 
   if (!player) {
+    nameEl.textContent = "Jugadora no encontrada";
+    posEl.textContent = "";
     content.innerHTML = `
       <p class="empty-state">No hemos encontrado esta jugadora.</p>
       <p style="text-align:center;"><a href="plantilla.html" class="btn btn-primary">Volver a la plantilla</a></p>`;
@@ -118,14 +128,11 @@
   document.getElementById("page-description").setAttribute("content", desc);
   document.getElementById("og-description").setAttribute("content", desc);
 
+  numEl.textContent = player.dorsal != null ? player.dorsal : "–";
+  posEl.textContent = player.posicion || "Jugadora";
+  nameEl.textContent = player.nombre || "";
+
   const infoHtml = `
-    <div class="player-profile__header">
-      <span class="player-profile__number">${player.dorsal != null ? player.dorsal : "-"}</span>
-      <div>
-        <span class="eyebrow player-profile__pos">${player.posicion || ""}</span>
-        <h1 class="player-profile__name">${player.nombre || ""}</h1>
-      </div>
-    </div>
     <p class="player-profile__bio">${player.bio || "Ficha de jugadora del Fútbol Femenino Santa Ponça."}</p>
     <div class="stat-strip">
       <div class="stat-item"><strong>${player.partidos_jugados != null ? player.partidos_jugados : "-"}</strong><span>Partidos jugados</span></div>

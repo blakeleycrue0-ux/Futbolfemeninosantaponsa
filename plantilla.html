@@ -77,14 +77,6 @@
 <script src="assets/js/nav.js"></script>
 <script>
 (async function () {
-  // OCULTO (privacidad de menores): la plantilla pública mostraba nombre,
-  // foto, dorsal y goles de cada jugadora sin ningún control de acceso.
-  // Se redirige antes de pedir ningún dato — no borrar el resto del
-  // fichero, solo quitar este return si se pide reactivarlo. La ficha de
-  // partido (partido.html) no se toca: ahí sí se puede ver la alineación.
-  location.replace("equipos.html");
-  return;
-
   let players = [];
 
   function renderPlayers(list) {

@@ -23,16 +23,19 @@
   .team-row {
     display: flex; align-items: baseline; gap: 1.6rem;
     padding: 1.8rem 0; border-bottom: 1px solid rgba(10,10,10,0.1);
+    text-decoration: none; color: inherit;
     transition: padding-left 0.3s var(--ease);
   }
   .team-row:first-child { padding-top: 0; }
   .team-row:hover { padding-left: 14px; }
   .team-row__n { font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; color: rgba(10,10,10,0.25); flex-shrink: 0; width: 2.4ch; transition: color 0.3s; }
   .team-row:hover .team-row__n { color: var(--accent); }
-  .team-row__body { min-width: 0; }
-  .team-row__cat { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-dark); margin-bottom: 0.3rem; }
+  .team-row__body { min-width: 0; display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+  .team-row__cat { display: block; width: 100%; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-dark); margin-bottom: 0.3rem; }
   .team-row__name { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.4rem, 3.4vw, 2.1rem); letter-spacing: -0.01em; margin: 0; }
-  @media (max-width: 560px) { .team-row { gap: 1rem; padding: 1.3rem 0; } }
+  .team-row__link { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-dark); opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+  .team-row:hover .team-row__link { opacity: 1; }
+  @media (max-width: 560px) { .team-row { gap: 1rem; padding: 1.3rem 0; } .team-row__link { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -97,13 +100,14 @@
   const sorted = teams.slice().sort((a, b) => categoryRank(a.categoria) - categoryRank(b.categoria));
 
   grid.innerHTML = sorted.map((t, i) => `
-    <div class="team-row">
+    <a class="team-row" href="plantilla.html?team=${encodeURIComponent(t.id)}">
       <span class="team-row__n">${String(i + 1).padStart(2, "0")}</span>
       <div class="team-row__body">
         <span class="team-row__cat">${t.categoria || ""}</span>
         <h3 class="team-row__name">${t.nombre || ""}</h3>
+        <span class="team-row__link">Ver plantilla →</span>
       </div>
-    </div>`).join("");
+    </a>`).join("");
 })();
 </script>
 <script src="assets/js/search.js" defer></script>

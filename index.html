@@ -20,32 +20,88 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/ticketing.css">
 <style>
-  /* Hero de portada: fondo enviado por la usuaria, tal cual — se extiende
-     hasta cubrir también las estadísticas (5/20+/1ª) para que no haya un
-     corte duro a blanco justo debajo del hero. */
-  .h-hero {
-    position: relative;
-    background: url('assets/img/hero-bg.jpg') center top / cover no-repeat;
+  /* Rediseño de portada v3 — directamente inspirado en las referencias
+     enviadas (páginas de perfil de futbolista + Kickbase): el nombre del
+     club en tipografía enorme QUE LA FOTO TAPA POR DELANTE (como en las
+     páginas de jugador: el texto cruza por detrás del cuerpo recortado),
+     textura de puntos técnica de fondo, y una pila de estadísticas
+     discreta en vez de la caja de 3 columnas de antes. Foto real
+     recortada de una jugadora del club, de espaldas — no identifica a
+     nadie por nombre. */
+  .h-hero { position: relative; background: var(--ink); overflow: hidden; }
+  .h-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 55% 60% at 85% 18%, rgba(168,85,247,0.4), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 8% 100%, rgba(168,85,247,0.16), transparent 70%);
   }
-  .h-hero-top { min-height: 92svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 64px; }
-  .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 1180px; }
-  .h-hero-title {
+  .h-hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient(rgba(244,240,232,0.12) 1px, transparent 1px);
+    background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0.9) 85%, transparent);
+    mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0.9) 85%, transparent);
+  }
+  .h-hero-top { min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 130px 0 70px; overflow: hidden; }
+  .h-hero-megatitle {
+    position: relative; z-index: 0; margin: 0; padding: 0 var(--gutter);
     font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
-    line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(44px, 11vw, 128px);
-    color: var(--ink); margin: 0; white-space: nowrap;
+    line-height: 0.8; letter-spacing: -0.04em; color: var(--text-on-dark);
+    font-size: clamp(50px, 12.5vw, 164px);
   }
-  .h-hero-title .hollow { color: transparent; -webkit-text-stroke: 1.5px rgba(10,10,10,0.4); display: block; }
-  .h-hero-title .accent { color: var(--accent-dark); display: block; }
-  .h-hero-desc { max-width: 460px; color: var(--ink-soft); font-size: 1rem; line-height: 1.65; margin: 22px 0 0; }
-  .h-hero-cta { margin-top: 30px; }
+  .h-hero-megatitle span { display: block; }
+  .h-hero-megatitle .accent { color: var(--accent); }
+  .h-hero-photo {
+    position: absolute; z-index: 1; right: -1%; bottom: 0; height: 86%;
+    display: flex; align-items: flex-end; pointer-events: none;
+  }
+  .h-hero-photo img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 40px 90px rgba(0,0,0,0.6)); transform: translateY(var(--parallax, 0px)); }
+  .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 480px; margin-top: 36px; }
+  .h-hero-desc { color: var(--text-on-dark-muted); font-size: 1rem; line-height: 1.65; margin: 0 0 26px; }
+  .h-hero-stats { display: flex; gap: clamp(22px, 5vw, 48px); margin-top: 44px; flex-wrap: wrap; }
+  .h-hero-stat strong { display: block; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.5rem); color: var(--text-on-dark); letter-spacing: -0.02em; }
+  .h-hero-stat span { display: block; margin-top: 4px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-on-dark-muted); }
   .h-hero-scroll {
     position: absolute; right: var(--gutter); bottom: 36px; z-index: 2;
     writing-mode: vertical-rl; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: rgba(10,10,10,0.4); display: flex; align-items: center; gap: 10px;
+    color: rgba(244,240,232,0.4); display: flex; align-items: center; gap: 10px;
   }
-  .h-hero-scroll::after { content: ""; width: 1px; height: 50px; background: rgba(10,10,10,0.3); }
-  @media (max-width: 640px) { .h-hero-scroll { display: none; } }
-  .h-hero .stats-sec { background: transparent; border-bottom: none; }
+  .h-hero-scroll::after { content: ""; width: 1px; height: 50px; background: rgba(244,240,232,0.3); }
+  @media (max-width: 860px) {
+    .h-hero-top { padding: 112px 0 48px; }
+    .h-hero-megatitle { font-size: clamp(30px, 10.5vw, 70px); }
+    .h-hero-photo { position: relative; height: 40vh; width: 100%; justify-content: center; margin: 16px 0 6px; z-index: 0; right: auto; }
+    .h-hero-content { max-width: none; margin-top: 18px; }
+    .h-hero-scroll { display: none; }
+  }
+
+  /* "Más que fútbol" — ya no son tarjetas pequeñas: capítulos grandes
+     numerados (como las secciones 001/002/003 de Kickbase), con la foto
+     real de la celebración del equipo al lado. */
+  .chapters-sec { background: var(--ink); color: var(--text-on-dark); padding: clamp(80px, 12vw, 140px) 0; position: relative; overflow: hidden; }
+  .chapters-sec::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(244,240,232,0.08) 1px, transparent 1px); background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, rgba(0,0,0,0.9), transparent);
+    mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, rgba(0,0,0,0.9), transparent);
+  }
+  .chapters-sec .tag-line { color: rgba(244,240,232,0.35); }
+  .chapters-sec .big-title-v2 { color: var(--text-on-dark); margin-bottom: 0; }
+  .chapters-head { position: relative; z-index: 1; margin-bottom: clamp(40px, 7vw, 70px); }
+  .chapters-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 6vw, 70px); align-items: center; }
+  @media (max-width: 900px) { .chapters-grid { grid-template-columns: 1fr; } }
+  .chapter-row { display: flex; align-items: baseline; gap: clamp(14px, 3vw, 28px); padding: clamp(18px, 3vw, 28px) 0; border-bottom: 1px solid rgba(244,240,232,0.1); transition: padding-left 0.35s var(--ease); }
+  .chapter-row:first-child { padding-top: 0; }
+  .chapter-row:hover { padding-left: 14px; }
+  .chapter-num { font-family: var(--font-display); font-weight: 900; font-size: clamp(2rem, 4.6vw, 3.4rem); color: rgba(244,240,232,0.16); line-height: 1; flex-shrink: 0; width: 76px; transition: color 0.35s; }
+  .chapter-row:hover .chapter-num { color: var(--accent); }
+  .chapter-body h3 { font-family: var(--font-display); font-size: clamp(1.15rem, 2.6vw, 1.7rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .chapter-body p { font-size: 0.88rem; line-height: 1.65; color: rgba(244,240,232,0.45); margin: 0; max-width: 46ch; }
+  .chapters-photo { position: relative; z-index: 1; aspect-ratio: 3/4; display: flex; align-items: flex-end; justify-content: center; }
+  .chapters-photo img { height: 100%; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5)); }
+  @media (max-width: 900px) { .chapters-photo { aspect-ratio: 16/10; order: -1; } }
+  .chapters-sec .conocer-link { position: relative; z-index: 1; color: var(--text-on-dark); border-color: rgba(244,240,232,0.4); margin-top: clamp(36px, 6vw, 56px); }
+  .chapters-sec .conocer-link:hover { color: var(--accent-light); border-color: var(--accent-light); }
 
   .destacado-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .destacado-modal-backdrop { position: absolute; inset: 0; background: rgba(10,10,10,0.82); }
@@ -104,23 +160,26 @@
 
   <section class="h-hero">
     <div class="h-hero-top">
+      <h1 class="h-hero-megatitle" id="heroMegatitle">
+        <span>Femenino</span>
+        <span class="accent">Santa Ponça</span>
+      </h1>
+      <div class="h-hero-photo" id="heroPhoto" aria-hidden="true">
+        <img src="assets/img/home/jugadora-remate.png" alt="" loading="eager">
+      </div>
       <div class="h-hero-content">
-        <h1 class="h-hero-title">
-          <span>Femenino</span>
-          <span class="hollow">Santa</span>
-          <span class="accent">Ponça</span>
-        </h1>
         <p class="h-hero-desc">Un proyecto serio de fútbol femenino en Mallorca. Formamos, competimos y abrimos puertas reales en el deporte.</p>
-        <a href="#noticias" class="btn btn-outline h-hero-cta">Ver noticias</a>
+        <div class="h-hero-cta" style="display:flex;flex-wrap:wrap;gap:14px;">
+          <a href="unete.html" class="btn btn-primary">Únete al equipo</a>
+          <a href="#partidos" class="btn btn-ghost-light">Ver partidos</a>
+        </div>
+        <div class="h-hero-stats">
+          <div class="h-hero-stat"><strong id="stat-equipos">4</strong><span>Equipos</span></div>
+          <div class="h-hero-stat"><strong id="stat-jugadoras">60+</strong><span>Jugadoras</span></div>
+          <div class="h-hero-stat"><strong>1ª</strong><span>Temporada</span></div>
+        </div>
       </div>
       <span class="h-hero-scroll">Scroll</span>
-    </div>
-
-    <!-- STATS -->
-    <div class="stats-sec">
-      <div class="stat-cell sr"><strong id="stat-equipos">4</strong><span>Equipos</span></div>
-      <div class="stat-cell sr" style="transition-delay:.1s"><strong id="stat-jugadoras">60+</strong><span>Jugadoras</span></div>
-      <div class="stat-cell sr" style="transition-delay:.2s"><strong>1ª</strong><span>Temporada</span></div>
     </div>
   </section>
 
@@ -151,22 +210,38 @@
     </div>
   </section>
 
-  <section class="about-sec" id="proyecto">
-    <div class="about-inner">
-      <div class="about-left">
-        <div class="sr-l tag-line">Nuestro proyecto</div>
-        <h2 class="big-title-v2 sr">Más que<br><em style="font-style:italic;font-weight:300;">fútbol</em></h2>
-        <p class="sub-copy sr">Metodología profesional, ambición competitiva y visión de futuro. Un club construido para durar en Calvià, Mallorca.</p>
-        <a href="club.html" class="conocer-link sr">
-          Conocer más
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+  <section class="chapters-sec" id="proyecto">
+    <div class="container">
+      <div class="chapters-head">
+        <div class="sr-l tag-line">— Nuestro proyecto</div>
+        <h2 class="big-title-v2 sr">Más que fútbol</h2>
       </div>
-      <div class="about-right">
-        <div class="pc sr"><div class="pc-n">01</div><h3>Formación</h3><p>Metodología profesional adaptada a cada categoría, con entrenadores cualificados.</p></div>
-        <div class="pc sr" style="transition-delay:.1s"><div class="pc-n">02</div><h3>Competición</h3><p>Competimos en categorías federadas de las Illes Balears, con ambición de seguir creciendo.</p></div>
-        <div class="pc sr" style="transition-delay:.2s"><div class="pc-n">03</div><h3>Comunidad</h3><p>Somos una familia. Valores del deporte dentro y fuera del campo.</p></div>
-        <div class="pc sr" style="transition-delay:.3s"><div class="pc-n">04</div><h3>Futuro</h3><p>Proyecto a largo plazo por el fútbol femenino en Santa Ponça.</p></div>
+      <div class="chapters-grid">
+        <div class="chapters-list">
+          <div class="chapter-row sr">
+            <span class="chapter-num">01</span>
+            <div class="chapter-body"><h3>Formación</h3><p>Metodología profesional adaptada a cada categoría, con entrenadores cualificados.</p></div>
+          </div>
+          <div class="chapter-row sr" style="transition-delay:.08s">
+            <span class="chapter-num">02</span>
+            <div class="chapter-body"><h3>Competición</h3><p>Competimos en categorías federadas de las Illes Balears, con ambición de seguir creciendo.</p></div>
+          </div>
+          <div class="chapter-row sr" style="transition-delay:.16s">
+            <span class="chapter-num">03</span>
+            <div class="chapter-body"><h3>Comunidad</h3><p>Somos una familia. Valores del deporte dentro y fuera del campo.</p></div>
+          </div>
+          <div class="chapter-row sr" style="transition-delay:.24s">
+            <span class="chapter-num">04</span>
+            <div class="chapter-body"><h3>Futuro</h3><p>Proyecto a largo plazo por el fútbol femenino en Santa Ponça.</p></div>
+          </div>
+          <a href="club.html" class="conocer-link sr">
+            Conocer más
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="chapters-photo sr-l" aria-hidden="true">
+          <img src="assets/img/home/celebracion-huddle.png" alt="">
+        </div>
       </div>
     </div>
   </section>
@@ -206,11 +281,13 @@
     </a>
   </div>
 
+  <!-- OCULTO (el club no usa esta sección) — no borrar
   <section class="news-sec-v2" id="noticias">
     <div class="sr-l tag-line">Actualidad</div>
     <h2 class="big-title-v2 sr" style="color:var(--ink);">Noticias</h2>
     <div class="news-grid-v2 sr" id="newsGrid"></div>
   </section>
+  -->
 
   <section class="sponsors-sec-v2">
     <div class="sr-l tag-line">Hacen posible el club</div>
@@ -283,6 +360,47 @@ function countUp(el, target, suffix) {
   }, 40);
 }
 
+/* ── HERO: entrada escalonada + paralaje al hacer scroll ──
+   Independiente del scroll-reveal genérico (.sr) de nav.js — el hero ya
+   es visible nada más cargar, así que esto no espera a ningún
+   IntersectionObserver, se anima solo al entrar en la página. */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const megatitle = document.getElementById("heroMegatitle");
+  const content = document.querySelector(".h-hero-content");
+  const photo = document.getElementById("heroPhoto");
+  if (!megatitle || !content || !photo) return;
+
+  [megatitle, photo, content].forEach((el, i) => {
+    el.style.opacity = "0";
+    el.style.transform = i === 1 ? "scale(1.06)" : "translateY(28px)";
+    el.style.filter = "blur(6px)";
+    el.style.transition = `opacity 0.9s var(--ease) ${i * 0.12}s, transform 0.9s var(--ease) ${i * 0.12}s, filter 0.9s var(--ease) ${i * 0.12}s`;
+  });
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      [megatitle, photo, content].forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+        el.style.filter = "none";
+      });
+    });
+  });
+
+  const photoImg = photo.querySelector("img");
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = Math.min(window.scrollY, 600);
+      photoImg.style.setProperty("--parallax", (y * 0.12) + "px");
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+
 /* ── DRAG SCROLL (partidos) ── */
 (function () {
   const el = document.getElementById('matchScroll');
@@ -339,11 +457,11 @@ function countUp(el, target, suffix) {
   document.getElementById("destacadoModalBackdrop").addEventListener("click", cerrarDestacadoModal);
 
   // Si no hay destacado ocupando el aviso emergente, invitamos a iniciar
-  // sesión a quien entra sin cuenta: hay contenido (vídeos de partidos,
-  // noticias completas) que solo ven las socias y socios.
+  // sesión a quien entra sin cuenta: hay contenido (vídeos de partidos)
+  // que solo ven las socias y socios.
   if (!hayDestacado && !(await SPFC_SOCIOS.haySesion())) {
     SPFC_SOCIOS.mostrarModal(
-      "Como socia o socio puedes ver los vídeos completos de los partidos y leer todas las noticias del club. Crear tu cuenta es gratis y solo lleva un minuto."
+      "Como socia o socio puedes ver los vídeos completos de los partidos. Crear tu cuenta es gratis y solo lleva un minuto."
     );
   }
 
@@ -428,24 +546,6 @@ function countUp(el, target, suffix) {
   }
   renderPartidos();
   setInterval(renderPartidos, 60000);
-
-  /* News */
-  const noticias = await SPFC_DATA.news(3);
-  const newsGrid = document.getElementById("newsGrid");
-  newsGrid.innerHTML = noticias.length
-    ? noticias.map((n) => `
-      <a class="nc" href="noticia.html?id=${n.id}">
-        <span class="nc-gate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Exclusivo socias</span>
-        ${n.imagen_url
-          ? `<img class="nc-img" src="${n.imagen_url}" alt="${escapeHtml(n.titulo)}" loading="lazy">`
-          : `<div class="nc-img nc-img-fallback"><img src="assets/img/escudo-santa-ponsa.png" alt=""></div>`}
-        <div class="nc-body">
-          <span class="nc-eq">${spfcFormatDate(n.fecha)}</span>
-          <div class="nc-title">${escapeHtml(n.titulo)}</div>
-          <div class="nc-desc">${escapeHtml(n.resumen || "")}</div>
-        </div>
-      </a>`).join("")
-    : `<p style="padding:24px;color:var(--text-on-cream-muted);">Todavía no hay noticias publicadas.</p>`;
 
   /* En directo — activado a mano desde el panel al retransmitir con la
      cámara Falcon. Deja de mostrarse solo pasadas unas horas, por si se

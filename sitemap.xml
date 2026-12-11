@@ -4,8 +4,6 @@
   <url><loc>https://futbolfemeninosantaponsa.netlify.app/equipos.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://futbolfemeninosantaponsa.netlify.app/calendario.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://futbolfemeninosantaponsa.netlify.app/clasificacion.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://futbolfemeninosantaponsa.netlify.app/noticias.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://futbolfemeninosantaponsa.netlify.app/galeria.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://futbolfemeninosantaponsa.netlify.app/tienda.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://futbolfemeninosantaponsa.netlify.app/catalogo.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://futbolfemeninosantaponsa.netlify.app/club.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>

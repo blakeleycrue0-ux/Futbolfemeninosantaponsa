@@ -76,7 +76,7 @@
       <div class="spfc-search-panel">
         <div class="spfc-search-bar">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;color:var(--text-on-cream-muted,#6b6570);"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <input type="search" placeholder="Buscar noticias, jugadoras, partidos…" autocomplete="off">
+          <input type="search" placeholder="Buscar jugadoras, partidos…" autocomplete="off">
           <button type="button" aria-label="Cerrar">✕</button>
         </div>
         <div class="spfc-search-results"><p class="spfc-search-hint">Escribe al menos 2 letras para buscar.</p></div>
@@ -116,15 +116,6 @@
 
     function renderResults(res) {
       const groups = [];
-      if (res.news.length) {
-        groups.push(`<div class="spfc-search-group-title">Noticias</div>` + res.news.map((n) => `
-          <a class="spfc-search-item" href="noticia.html?id=${encodeURIComponent(n.id)}">
-            <div>
-              <div class="spfc-si-title">${escapeHtml(n.titulo)}</div>
-              <div class="spfc-si-meta">${n.fecha ? new Date(n.fecha).toLocaleDateString("es-ES") : ""}</div>
-            </div>
-          </a>`).join(""));
-      }
       if (res.players.length) {
         groups.push(`<div class="spfc-search-group-title">Jugadoras</div>` + res.players.map((p) => `
           <a class="spfc-search-item" href="jugadora.html?id=${encodeURIComponent(p.id)}">

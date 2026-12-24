@@ -20,53 +20,35 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/ticketing.css">
 <style>
-  /* Rediseño de portada v3 — directamente inspirado en las referencias
-     enviadas (páginas de perfil de futbolista + Kickbase): el nombre del
-     club en tipografía enorme QUE LA FOTO TAPA POR DELANTE (como en las
-     páginas de jugador: el texto cruza por detrás del cuerpo recortado),
-     textura de puntos técnica de fondo, y una pila de estadísticas
-     discreta en vez de la caja de 3 columnas de antes. Foto real
-     recortada de una jugadora del club, de espaldas — no identifica a
-     nadie por nombre. */
-  .h-hero { position: relative; background: var(--ink); overflow: hidden; }
-  .h-hero::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(ellipse 55% 60% at 85% 18%, rgba(168,85,247,0.4), transparent 70%),
-      radial-gradient(ellipse 45% 35% at 8% 100%, rgba(168,85,247,0.16), transparent 70%);
-  }
-  .h-hero::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-    background-image: radial-gradient(rgba(244,240,232,0.12) 1px, transparent 1px);
-    background-size: 26px 26px;
-    -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0.9) 85%, transparent);
-    mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,0.9) 25%, rgba(0,0,0,0.9) 85%, transparent);
-  }
+  /* Portada: el nombre del club en tipografía enorme y la foto recortada
+     tapándolo por delante. El fondo es la imagen lila que envió el club;
+     no lleva puntos ni rejilla (petición expresa). */
+  .h-hero { position: relative; background: #c9a5e3 url('assets/img/hero-bg.jpg') center top / cover no-repeat; overflow: hidden; }
   .h-hero-top { min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 130px 0 70px; overflow: hidden; }
   .h-hero-megatitle {
     position: relative; z-index: 0; margin: 0; padding: 0 var(--gutter);
     font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
-    line-height: 0.8; letter-spacing: -0.04em; color: var(--text-on-dark);
+    line-height: 0.8; letter-spacing: -0.04em; color: var(--ink);
     font-size: clamp(50px, 12.5vw, 164px);
   }
   .h-hero-megatitle span { display: block; }
-  .h-hero-megatitle .accent { color: var(--accent); }
+  .h-hero-megatitle .accent { color: var(--accent-dark); }
   .h-hero-photo {
     position: absolute; z-index: 1; right: -1%; bottom: 0; height: 86%;
     display: flex; align-items: flex-end; pointer-events: none;
   }
-  .h-hero-photo img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 40px 90px rgba(0,0,0,0.6)); transform: translateY(var(--parallax, 0px)); }
+  .h-hero-photo img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 24px 38px rgba(52,14,92,0.42)); transform: translateY(var(--parallax, 0px)); }
   .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 480px; margin-top: 36px; }
-  .h-hero-desc { color: var(--text-on-dark-muted); font-size: 1rem; line-height: 1.65; margin: 0 0 26px; }
+  .h-hero-desc { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; margin: 0 0 26px; }
   .h-hero-stats { display: flex; gap: clamp(22px, 5vw, 48px); margin-top: 44px; flex-wrap: wrap; }
-  .h-hero-stat strong { display: block; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.5rem); color: var(--text-on-dark); letter-spacing: -0.02em; }
-  .h-hero-stat span { display: block; margin-top: 4px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-on-dark-muted); }
+  .h-hero-stat strong { display: block; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.5rem); color: var(--ink); letter-spacing: -0.02em; }
+  .h-hero-stat span { display: block; margin-top: 4px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
   .h-hero-scroll {
     position: absolute; right: var(--gutter); bottom: 36px; z-index: 2;
     writing-mode: vertical-rl; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: rgba(244,240,232,0.4); display: flex; align-items: center; gap: 10px;
+    color: rgba(10,10,10,0.5); display: flex; align-items: center; gap: 10px;
   }
-  .h-hero-scroll::after { content: ""; width: 1px; height: 50px; background: rgba(244,240,232,0.3); }
+  .h-hero-scroll::after { content: ""; width: 1px; height: 50px; background: rgba(10,10,10,0.35); }
   @media (max-width: 860px) {
     .h-hero-top { padding: 112px 0 48px; }
     .h-hero-megatitle { font-size: clamp(30px, 10.5vw, 70px); }
@@ -79,12 +61,6 @@
      numerados (como las secciones 001/002/003 de Kickbase), con la foto
      real de la celebración del equipo al lado. */
   .chapters-sec { background: var(--ink); color: var(--text-on-dark); padding: clamp(80px, 12vw, 140px) 0; position: relative; overflow: hidden; }
-  .chapters-sec::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(244,240,232,0.08) 1px, transparent 1px); background-size: 26px 26px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, rgba(0,0,0,0.9), transparent);
-    mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, rgba(0,0,0,0.9), transparent);
-  }
   .chapters-sec .tag-line { color: rgba(244,240,232,0.35); }
   .chapters-sec .big-title-v2 { color: var(--text-on-dark); margin-bottom: 0; }
   .chapters-head { position: relative; z-index: 1; margin-bottom: clamp(40px, 7vw, 70px); }
@@ -167,7 +143,7 @@
         <p class="h-hero-desc">Un proyecto serio de fútbol femenino en Mallorca. Formamos, competimos y abrimos puertas reales en el deporte.</p>
         <div class="h-hero-cta" style="display:flex;flex-wrap:wrap;gap:14px;">
           <a href="unete.html" class="btn btn-primary">Únete al equipo</a>
-          <a href="#partidos" class="btn btn-ghost-light">Ver partidos</a>
+          <a href="#partidos" class="btn btn-outline">Ver partidos</a>
         </div>
         <div class="h-hero-stats">
           <div class="h-hero-stat"><strong id="stat-equipos">4</strong><span>Equipos</span></div>

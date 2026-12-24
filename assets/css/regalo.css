@@ -1,0 +1,111 @@
+/* Regalo de Navidad de la portada. Lo carga assets/js/navidad.js. */
+
+.regalo {
+  /* L: caja · E: ancho del sobre · C: ancho de la carta */
+  --alto: 1vh;
+  --L: min(80vw, calc(var(--alto) * 52), 440px);
+  --E: min(84vw, calc(var(--alto) * 62), 460px);
+  --C: min(88vw, calc(var(--alto) * 56), 450px);
+  position: fixed; inset: 0; z-index: 3000; overflow: hidden;
+  display: grid; grid-template: 100% / 100%; place-items: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 56%, #57238b 0%, #2c1048 48%, #12061f 100%);
+  color: #f4f0e8; font-family: var(--font-body);
+  opacity: 0; transition: opacity 0.45s ease;
+  touch-action: manipulation; overscroll-behavior: contain;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+@supports (height: 1svh) { .regalo { --alto: 1svh; } }
+.regalo.visible { opacity: 1; }
+.regalo img { display: block; width: 100%; height: auto; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+.regalo [hidden] { display: none !important; }
+
+.regalo__fiesta { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+
+.regalo__cerrar {
+  position: absolute; z-index: 8; top: max(14px, env(safe-area-inset-top)); right: 14px;
+  width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12); color: #fff; font: 400 20px/1 var(--font-body); cursor: pointer;
+  transition: background 0.2s ease;
+}
+.regalo__cerrar:hover { background: rgba(255, 255, 255, 0.24); }
+
+.regalo__titulo, .regalo__pista { color: #f4f0e8; position: absolute; left: 0; right: 0; z-index: 3; margin: 0; padding: 0 64px; text-align: center; pointer-events: none; transition: opacity 0.35s ease; }
+.regalo__titulo {
+  bottom: calc(50% + var(--L) * 0.56);
+  font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(26px, calc(var(--L) * 0.115), 50px); line-height: 1; letter-spacing: -0.04em; text-wrap: balance;
+}
+.regalo__pista { top: calc(50% + var(--L) * 0.62); font-size: clamp(1.05rem, calc(var(--alto) * 2.4), 1.3rem); line-height: 1.3; min-height: 1.3em; }
+.regalo[data-paso="sobre"] .regalo__pista { top: calc(50% + var(--E) * 0.46); }
+
+/* ── La caja ── */
+.regalo__caja, .regalo__sobre { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
+.regalo__caja { grid-area: 1 / 1; position: relative; z-index: 2; width: var(--L); height: var(--L); }
+.regalo:focus, .regalo__caja:focus, .regalo__sobre:focus { outline: none; }
+.regalo__caja:focus-visible, .regalo__sobre:focus-visible, .regalo__cerrar:focus-visible, .regalo__entrar:focus-visible { outline: 3px solid #f3cd84; outline-offset: 6px; border-radius: 12px; }
+.regalo__sombra {
+  position: absolute; left: 4%; right: 2%; top: 80%; height: 24%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(8, 0, 18, 0.72), rgba(8, 0, 18, 0.32) 55%, transparent);
+}
+.regalo__cuerpo { position: absolute; inset: 0; transform-origin: 48% 94%; will-change: transform; }
+.regalo__cuerpo img { position: absolute; inset: 0; }
+.regalo__abierto { opacity: 0; }
+.regalo__tapa { transform-origin: 80% 60%; will-change: transform; }
+
+.regalo__luz {
+  position: absolute; z-index: 1; width: calc(var(--L) * 2.6); height: calc(var(--L) * 2.6);
+  left: calc(50% - var(--L) * 1.3); top: calc(50% - var(--L) * 1.3);
+  opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 224, 160, 0.95), rgba(255, 190, 110, 0.42) 28%, rgba(190, 110, 255, 0.2) 56%, transparent);
+}
+
+/* ── El sobre ── */
+.regalo__salida { grid-area: 1 / 1; position: relative; z-index: 3; width: var(--L); height: var(--L); pointer-events: none; }
+.regalo__sobre {
+  position: absolute; width: var(--E); height: calc(var(--E) * 0.68); pointer-events: auto; will-change: transform;
+  left: calc((var(--L) - var(--E)) / 2); top: calc((var(--L) - var(--E) * 0.68) / 2);
+}
+.regalo__sobre > img, .regalo__hueco { position: absolute; left: 0; }
+.regalo__fondo { top: 0; z-index: 1; filter: drop-shadow(0 22px 26px rgba(8, 0, 18, 0.5)); }
+.regalo__forro { bottom: 99.6%; z-index: 1; transform-origin: 50% 100%; visibility: hidden; }
+.regalo__frente { top: 0; z-index: 3; }
+.regalo__solapa { top: 0; z-index: 4; transform-origin: 50% 0; filter: drop-shadow(0 2px 3px rgba(60, 30, 20, 0.42)); }
+.regalo__sobre > .regalo__sello { z-index: 5; width: 26%; left: 37%; top: 46%; filter: drop-shadow(0 3px 4px rgba(50, 24, 0, 0.45)); }
+.regalo__hueco { z-index: 2; left: 5% !important; width: 90%; bottom: 3%; height: 420%; overflow: hidden; }
+
+/* ── La carta ── */
+.regalo__final { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, calc(var(--alto) * 2.6), 26px); pointer-events: none; }
+.regalo__carta {
+  position: relative; width: var(--c); height: calc(var(--c) * 4 / 3); --c: var(--C); flex: none;
+  background: url('../img/navidad/regalo/carta.webp') center / 100% 100% no-repeat;
+  color: #2b1a3a; text-align: center; will-change: transform;
+}
+.regalo__final .regalo__carta { filter: drop-shadow(0 26px 34px rgba(8, 0, 18, 0.55)); pointer-events: auto; }
+.regalo__hueco .regalo__carta { --c: calc(var(--E) * 0.9); position: absolute; left: 0; bottom: 0; }
+.regalo__interior { position: absolute; inset: calc(var(--c) * 0.12); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.regalo .regalo__escudo { width: calc(var(--c) * 0.15); }
+.regalo__saludo {
+  margin: 0; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; color: #6717b3;
+  font-size: calc(var(--c) * 0.122); line-height: 0.98; letter-spacing: -0.045em;
+}
+.regalo__texto { margin: 0; font-size: calc(var(--c) * 0.0495); line-height: 1.48; text-wrap: balance; }
+.regalo__texto p { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.regalo__texto p + p { margin-top: 0.7em; }
+.regalo__firma { margin: 0; font-size: calc(var(--c) * 0.0455); line-height: 1.35; font-weight: 700; color: #5b1a9e; }
+
+.regalo__entrar {
+  pointer-events: auto; opacity: 0; border: 0; border-radius: 3px; cursor: pointer; padding: 1.05em 1.9em;
+  background: #f4f0e8; color: #2c1048; font: 700 0.82rem/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em;
+  transition: background 0.2s ease;
+}
+.regalo__entrar:hover { background: #fff; }
+
+/* Móvil en horizontal: la carta ocupa todo el alto y el botón va al lado */
+@media (max-height: 480px) and (orientation: landscape) {
+  .regalo { --C: calc(var(--alto) * 70); }
+  .regalo__final { flex-direction: row; }
+  .regalo__titulo { font-size: 22px; bottom: calc(50% + var(--L) * 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) { .regalo { transition: none; } }
+@media print { .regalo { display: none; } }

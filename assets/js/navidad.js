@@ -1,7 +1,9 @@
 /*
-  Decoración de Navidad: nieve, luces y escena de regalos.
+  Decoración de Navidad: nieve, luces, escena de regalos y, en la portada,
+  el regalo que se abre a toques (assets/js/regalo.js).
   Se enciende el 1 de diciembre y se apaga sola el 7 de enero.
   Para verla fuera de temporada: añadir ?navidad=1 a la URL.
+  Para que el regalo vuelva a salir solo: añadir ?regalo=1.
 */
 (function () {
   const hoy = new Date();
@@ -15,12 +17,21 @@
 
   function felicitacion() {
     if (mes === 1 && dia >= 5) {
-      return { titulo: "Felices Reyes", mensaje: "Que Sus Majestades os traigan muchos goles. Nos vemos en el campo." };
+      return {
+        titulo: "Felices Reyes", mensaje: "Que Sus Majestades os traigan muchos goles. Nos vemos en el campo.",
+        carta: ["Que Sus Majestades te traigan todo lo que has pedido, y algún gol también.", "Gracias por ser parte de este club. ¡Nos vemos en el campo!"],
+      };
     }
     if (mes === 1 || dia >= 27) {
-      return { titulo: "Feliz " + nuevoAnio, mensaje: "Gracias por un año entero a nuestro lado. El siguiente lo jugamos juntas." };
+      return {
+        titulo: "Feliz " + nuevoAnio, mensaje: "Gracias por un año entero a nuestro lado. El siguiente lo jugamos juntas.",
+        carta: ["Que el año nuevo te traiga salud, ilusión y muchas tardes de fútbol.", "Gracias por ser parte de este club. ¡Nos vemos en el campo!"],
+      };
     }
-    return { titulo: "Feliz Navidad", mensaje: "A las jugadoras, a sus familias y a toda la gente que nos anima desde la grada: gracias. Este club sois vosotras." };
+    return {
+      titulo: "Feliz Navidad", mensaje: "A las jugadoras, a sus familias y a toda la gente que nos anima desde la grada: gracias. Este club sois vosotras.",
+      carta: ["Te deseamos unos días de descanso, de risas y de estar con la gente que más quieres.", "Gracias por ser parte de este club. ¡Nos vemos en el campo!"],
+    };
   }
 
   const azar = (a, b) => a + Math.random() * (b - a);
@@ -360,10 +371,46 @@
     s.innerHTML = `
       <div class="nav-escena__texto">
         <h2 class="nav-escena__titulo">${titulo}</h2>
-        ${enPortada ? `<p class="nav-escena__mensaje">${mensaje}</p>` : ""}
+        ${enPortada ? `<p class="nav-escena__mensaje">${mensaje}</p>
+        <button type="button" class="btn btn-ghost-light nav-escena__regalo">Abrir el regalo</button>` : ""}
       </div>
       <img class="nav-escena__foto" src="assets/img/navidad/regalos.webp" width="2400" height="900" alt="" loading="lazy">`;
     return s;
+  }
+
+  /* ── El regalo que se abre ── */
+  // Sale solo una vez por felicitación (Navidad, Año Nuevo y Reyes) y se
+  // puede repetir con el botón de la escena.
+  const CLAVE = "ffsp_regalo_visto";
+  function cargarUna(tipo, atributos) {
+    return new Promise((ok, mal) => {
+      const el = Object.assign(document.createElement(tipo), atributos);
+      el.onload = ok;
+      el.onerror = mal;
+      document.head.appendChild(el);
+    });
+  }
+  let piezasRegalo = null;
+  async function abrirRegalo() {
+    const textos = felicitacion();
+    try {
+      piezasRegalo = piezasRegalo || Promise.all([
+        cargarUna("link", { rel: "stylesheet", href: "assets/css/regalo.css" }),
+        cargarUna("script", { src: "assets/js/regalo.js" }),
+      ]);
+      await piezasRegalo;
+      const visto = await window.FFSP_abrirRegalo(textos, (el) => crearEscenario(el, false));
+      if (visto) localStorage.setItem(CLAVE, textos.titulo);
+      return visto;
+    } catch (e) {
+      piezasRegalo = null;
+      return false;
+    }
+  }
+  function tocaRegalo() {
+    if (!document.querySelector(".h-hero")) return false;
+    if (/[?&]regalo=1/.test(location.search)) return true;
+    try { return localStorage.getItem(CLAVE) !== felicitacion().titulo; } catch (e) { return false; }
   }
 
   function montar() {
@@ -374,6 +421,8 @@
 
     document.querySelectorAll(".h-hero, .hero--sub").forEach((el) => crearEscenario(el, true));
     crearEscenario(nueva, false);
+    const boton = nueva.querySelector(".nav-escena__regalo");
+    if (boton) boton.addEventListener("click", abrirRegalo);
     if (!quieto) requestAnimationFrame((ms) => { antes = ms; bucle(ms); });
 
     const titulos = document.querySelectorAll(".h-hero-title, .hero--sub .hero__title, .nav-escena__titulo");
@@ -384,9 +433,7 @@
     Promise.all(fuentes).then(() => titulos.forEach(nevarTitulo));
   }
 
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = "assets/css/navidad.css";
-  css.onload = montar;
-  document.head.appendChild(css);
+  const decorada = cargarUna("link", { rel: "stylesheet", href: "assets/css/navidad.css" }).then(montar);
+  // La portada espera a esta promesa para no enseñar otro aviso encima.
+  if (tocaRegalo()) window.FFSP_REGALO = decorada.then(abrirRegalo, () => false);
 })();

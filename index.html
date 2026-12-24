@@ -20,42 +20,38 @@
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/ticketing.css">
 <style>
-  /* Portada: el nombre del club en tipografía enorme y la foto recortada
-     tapándolo por delante. El fondo es la imagen lila que envió el club;
-     no lleva puntos ni rejilla (petición expresa). */
-  .h-hero { position: relative; background: #c9a5e3 url('assets/img/hero-bg.jpg') center top / cover no-repeat; overflow: hidden; }
-  .h-hero-top { min-height: 100svh; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 130px 0 70px; overflow: hidden; }
-  .h-hero-megatitle {
-    position: relative; z-index: 0; margin: 0; padding: 0 var(--gutter);
+  /* Portada: solo tipografía sobre el degradado lila que envió el club, sin
+     fotos de jugadoras ni texturas (petición expresa). El fondo cubre también
+     las estadísticas para que no haya un corte justo debajo. */
+  .h-hero { position: relative; overflow: hidden; background: #ddcdfb url('assets/img/texture/gradiente-lila.jpg') center top / cover no-repeat; }
+  .h-hero-top { min-height: 92svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 130px 0 64px; }
+  .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 1180px; }
+  .h-hero-title {
     font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
-    line-height: 0.8; letter-spacing: -0.04em; color: var(--ink);
-    font-size: clamp(50px, 12.5vw, 164px);
+    line-height: 0.9; letter-spacing: -0.03em; font-size: clamp(44px, 11vw, 128px);
+    color: var(--ink); margin: 0; white-space: nowrap;
   }
-  .h-hero-megatitle span { display: block; }
-  .h-hero-megatitle .accent { color: var(--accent-dark); }
-  .h-hero-photo {
-    position: absolute; z-index: 1; right: -1%; bottom: 0; height: 86%;
-    display: flex; align-items: flex-end; pointer-events: none;
-  }
-  .h-hero-photo img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 24px 38px rgba(52,14,92,0.42)); transform: translateY(var(--parallax, 0px)); }
-  .h-hero-content { position: relative; z-index: 2; padding: 0 var(--gutter); max-width: 480px; margin-top: 36px; }
-  .h-hero-desc { color: var(--ink-soft); font-size: 1rem; line-height: 1.65; margin: 0 0 26px; }
-  .h-hero-stats { display: flex; gap: clamp(22px, 5vw, 48px); margin-top: 44px; flex-wrap: wrap; }
-  .h-hero-stat strong { display: block; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.5rem); color: var(--ink); letter-spacing: -0.02em; }
-  .h-hero-stat span { display: block; margin-top: 4px; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+  .h-hero-title span { display: block; }
+  /* Unbounded es una fuente variable y sus letras se dibujan con piezas
+     superpuestas: en contorno se verían rayas cruzadas por dentro. Esta
+     versión lleva solo las letras de "Santa" con las piezas ya unidas. */
+  @font-face { font-family: "Unbounded Contorno"; src: url('assets/fonts/unbounded-contorno.woff2') format('woff2'); font-weight: 900; font-display: block; }
+  .h-hero-title .hollow { font-family: "Unbounded Contorno", var(--font-display); color: transparent; -webkit-text-stroke: 1.5px rgba(10,10,10,0.55); }
+  .h-hero-title .accent { color: #6717b3; }
+  .h-hero-desc { max-width: 460px; color: var(--ink); font-size: 1rem; line-height: 1.65; margin: 22px 0 0; }
+  .h-hero-cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
   .h-hero-scroll {
-    position: absolute; right: var(--gutter); bottom: 36px; z-index: 2;
+    position: absolute; right: var(--gutter); top: calc(92svh - 150px); z-index: 2;
     writing-mode: vertical-rl; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
     color: rgba(10,10,10,0.5); display: flex; align-items: center; gap: 10px;
   }
   .h-hero-scroll::after { content: ""; width: 1px; height: 50px; background: rgba(10,10,10,0.35); }
-  @media (max-width: 860px) {
-    .h-hero-top { padding: 112px 0 48px; }
-    .h-hero-megatitle { font-size: clamp(30px, 10.5vw, 70px); }
-    .h-hero-photo { position: relative; height: 40vh; width: 100%; justify-content: center; margin: 16px 0 6px; z-index: 0; right: auto; }
-    .h-hero-content { max-width: none; margin-top: 18px; }
-    .h-hero-scroll { display: none; }
-  }
+  @media (max-width: 640px) { .h-hero-scroll { display: none; } }
+  .h-hero .stats-sec { background: transparent; border-bottom: none; }
+  .h-hero .stat-cell:not(:hover) span { color: var(--ink-soft); }
+  /* Morado oscuro: el normal se confunde con la mancha morada del fondo. */
+  .h-hero .btn-primary { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .h-hero .btn-outline { border-color: rgba(10,10,10,0.45); }
 
   /* "Más que fútbol" — ya no son tarjetas pequeñas: capítulos grandes
      numerados (como las secciones 001/002/003 de Kickbase), con la foto
@@ -132,26 +128,24 @@
 
   <section class="h-hero">
     <div class="h-hero-top">
-      <h1 class="h-hero-megatitle" id="heroMegatitle">
-        <span>Femenino</span>
-        <span class="accent">Santa Ponça</span>
-      </h1>
-      <div class="h-hero-photo" id="heroPhoto" aria-hidden="true">
-        <img src="assets/img/home/celebracion-huddle.png" alt="" loading="eager">
-      </div>
       <div class="h-hero-content">
+        <h1 class="h-hero-title">
+          <span>Femenino</span>
+          <span class="hollow">Santa</span>
+          <span class="accent">Ponça</span>
+        </h1>
         <p class="h-hero-desc">Un proyecto serio de fútbol femenino en Mallorca. Formamos, competimos y abrimos puertas reales en el deporte.</p>
-        <div class="h-hero-cta" style="display:flex;flex-wrap:wrap;gap:14px;">
+        <div class="h-hero-cta">
           <a href="unete.html" class="btn btn-primary">Únete al equipo</a>
           <a href="#partidos" class="btn btn-outline">Ver partidos</a>
         </div>
-        <div class="h-hero-stats">
-          <div class="h-hero-stat"><strong id="stat-equipos">4</strong><span>Equipos</span></div>
-          <div class="h-hero-stat"><strong id="stat-jugadoras">60+</strong><span>Jugadoras</span></div>
-          <div class="h-hero-stat"><strong>1ª</strong><span>Temporada</span></div>
-        </div>
       </div>
       <span class="h-hero-scroll">Scroll</span>
+    </div>
+    <div class="stats-sec">
+      <div class="stat-cell sr"><strong id="stat-equipos">4</strong><span>Equipos</span></div>
+      <div class="stat-cell sr" style="transition-delay:.1s"><strong id="stat-jugadoras">60+</strong><span>Jugadoras</span></div>
+      <div class="stat-cell sr" style="transition-delay:.2s"><strong>1ª</strong><span>Temporada</span></div>
     </div>
   </section>
 
@@ -328,47 +322,6 @@ function countUp(el, target, suffix) {
     el.textContent = n + suffix;
   }, 40);
 }
-
-/* ── HERO: entrada escalonada + paralaje al hacer scroll ──
-   Independiente del scroll-reveal genérico (.sr) de nav.js — el hero ya
-   es visible nada más cargar, así que esto no espera a ningún
-   IntersectionObserver, se anima solo al entrar en la página. */
-(function () {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const megatitle = document.getElementById("heroMegatitle");
-  const content = document.querySelector(".h-hero-content");
-  const photo = document.getElementById("heroPhoto");
-  if (!megatitle || !content || !photo) return;
-
-  [megatitle, photo, content].forEach((el, i) => {
-    el.style.opacity = "0";
-    el.style.transform = i === 1 ? "scale(1.06)" : "translateY(28px)";
-    el.style.filter = "blur(6px)";
-    el.style.transition = `opacity 0.9s var(--ease) ${i * 0.12}s, transform 0.9s var(--ease) ${i * 0.12}s, filter 0.9s var(--ease) ${i * 0.12}s`;
-  });
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      [megatitle, photo, content].forEach((el) => {
-        el.style.opacity = "1";
-        el.style.transform = "none";
-        el.style.filter = "none";
-      });
-    });
-  });
-
-  const photoImg = photo.querySelector("img");
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = Math.min(window.scrollY, 600);
-      photoImg.style.setProperty("--parallax", (y * 0.12) + "px");
-      ticking = false;
-    });
-  }, { passive: true });
-})();
 
 /* ── DRAG SCROLL (partidos) ── */
 (function () {

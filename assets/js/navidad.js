@@ -376,7 +376,7 @@
     crearEscenario(nueva, false);
     if (!quieto) requestAnimationFrame((ms) => { antes = ms; bucle(ms); });
 
-    const titulos = document.querySelectorAll(".h-hero-megatitle, .hero--sub .hero__title, .nav-escena__titulo");
+    const titulos = document.querySelectorAll(".h-hero-title, .hero--sub .hero__title, .nav-escena__titulo");
     const fuentes = Array.from(titulos, (t) => {
       const cs = getComputedStyle(t);
       return document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`, t.textContent);

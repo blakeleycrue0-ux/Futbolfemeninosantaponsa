@@ -23,12 +23,6 @@
   @media (max-width: 860px) { .contact-grid-v2 { grid-template-columns: 1fr; } }
 
   .contact-panel { position: relative; overflow: hidden; background: var(--ink); border-radius: var(--radius-lg); padding: 2.2rem; }
-  .contact-panel::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(244,240,232,0.14) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: radial-gradient(ellipse 70% 70% at 100% 0%, #000 0%, transparent 75%);
-  }
   .contact-panel .contact-cards { position: relative; z-index: 1; gap: 10px; }
   .contact-panel .contact-card { background: rgba(244,240,232,0.05); border-left-color: var(--accent); }
   .contact-panel .contact-card:hover { background: rgba(244,240,232,0.1); border-left-color: var(--accent-light); }
@@ -55,12 +49,6 @@
   .press-note { position: relative; background: var(--cream-deep); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 1.2rem 1.5rem; }
   .press-note p { margin: 0; font-size: 0.88rem; color: var(--text-on-cream); }
   .contact-form-sec { position: relative; overflow: hidden; }
-  .contact-form-sec::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: var(--grid-size) var(--grid-size);
-    mask-image: radial-gradient(ellipse 80% 90% at 50% 20%, #000 30%, transparent 90%);
-  }
   .contact-form-wrap { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; background: var(--paper); border-top: 3px solid var(--accent); box-shadow: var(--shadow-lg); padding: 2.4rem; }
   @media (max-width: 620px) { .contact-form-wrap { padding: 1.6rem; } }
 </style>

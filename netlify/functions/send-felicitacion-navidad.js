@@ -14,12 +14,20 @@ const nodemailer = require("nodemailer");
 const TAMANO_TANDA = 40;
 const ASUNTO = "Feliz Navidad de parte de todo el club";
 
-const PARRAFOS = [
-  "Familia:",
-  "Gracias por este año. Por los entrenos entre semana, por los viajes de fin de semana y por cada grito de ánimo desde la grada. Este club no se entiende sin las jugadoras, y ellas no llegarían al campo sin quienes estáis detrás.",
-  "Estos días toca descansar, comer bien y estar con la gente que queréis. El balón puede esperar un poco.",
-  "Os deseamos una feliz Navidad y un 2027 lleno de fútbol.",
+const SALUDO = "Querida familia del Fútbol Femenino Santa Ponça:";
+const CARTA = [
+  "Se acaba el año y, antes de que cada cual se siente a la mesa con los suyos, queremos pararnos un momento para daros las gracias.",
+  "Gracias a las jugadoras, por llegar a cada entreno con ganas, también los días de frío, y por levantaros después de los partidos que no salieron como queríais. Veros crecer, dentro y fuera del campo, es lo más bonito que tiene este club.",
+  "Gracias a las madres, a los padres, a las abuelas y a los abuelos, a todas las familias que estáis detrás: por los viajes de fin de semana, las cenas a deshora, las mochilas siempre a medio hacer y los ánimos desde la grada, ganemos o perdamos.",
+  "Y gracias a quienes entrenan, a las socias y los socios, a quienes colaboran con nosotros y a toda la gente que nos sigue. Cada persona pone su parte, y se nota.",
 ];
+const DESTACADO = "Este club está hecho de cosas pequeñas: la compañera que te espera para entrar juntas al vestuario, el abrazo después de un gol, la niña que el primer día no se atrevía a chutar y hoy no quiere irse a casa.";
+const CARTA_FINAL = [
+  "Estos días toca descansar, comer bien, reír mucho y estar con la gente que queréis. Y a quien este año eche de menos a alguien en la mesa, le mandamos un abrazo especial.",
+  "El balón puede esperar un poco. Pronto volveremos a vernos en el campo, con la misma ilusión de siempre.",
+  "Os deseamos una Navidad llena de paz y de alegría, y un 2027 con salud, sueños cumplidos y mucho fútbol.",
+];
+const DESPEDIDA = "Feliz Navidad y feliz año nuevo";
 const AVISO_BAJA = "Recibes este email porque tu dirección está registrada en Fútbol Femenino Santa Ponça. Si prefieres no recibir más felicitaciones ni noticias, responde a este correo y te quitamos de la lista.";
 
 const normaliza = (e) => String(e || "").trim().toLowerCase();
@@ -75,8 +83,8 @@ async function destinatarios(supabase) {
 }
 
 function cuerpoHtml(baseUrl) {
-  const [saludo, ...resto] = PARRAFOS;
   const texto = "font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#2b2233;margin:0 0 20px;";
+  const parrafos = (lista) => lista.map((p) => `<p style="${texto}">${p}</p>`).join("\n      ");
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -94,9 +102,12 @@ function cuerpoHtml(baseUrl) {
       <a href="${baseUrl}" style="text-decoration:none;color:#ffffff;font-family:Georgia,serif;font-size:34px;line-height:1.3;text-align:center;"><img src="${baseUrl}/assets/img/navidad/postal-email.jpg" width="600" alt="Feliz Navidad. Fútbol Femenino Santa Ponça" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a>
     </td></tr>
     <tr><td class="carta" style="padding:46px 56px 14px;">
-      <p style="${texto}">${saludo}</p>
-      ${resto.map((p) => `<p style="${texto}">${p}</p>`).join("\n      ")}
-      <p style="${texto}margin-bottom:30px;">Un abrazo muy fuerte,<br><strong style="color:#7e22ce;">Fútbol Femenino Santa Ponça</strong></p>
+      <p style="font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:1.4;color:#5b1a9e;margin:0 0 24px;">${SALUDO}</p>
+      ${parrafos(CARTA)}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:34px 0 36px;"><tr><td style="border-top:1px solid #d8b56a;border-bottom:1px solid #d8b56a;padding:26px 8px;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:1.6;color:#5b1a9e;text-align:center;">${DESTACADO}</td></tr></table>
+      ${parrafos(CARTA_FINAL)}
+      <p style="font-family:Georgia,'Times New Roman',serif;font-size:27px;line-height:1.35;color:#7e22ce;text-align:center;margin:36px 0 30px;">${DESPEDIDA.replace(" y ", "<br>y ")}</p>
+      <p style="${texto}text-align:center;margin-bottom:34px;">Con todo nuestro cariño,<br><strong style="color:#5b1a9e;">Fútbol Femenino Santa Ponça</strong></p>
     </td></tr>
   </table>
   <p style="max-width:488px;margin:22px auto 8px;padding:0 20px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6f6480;text-align:center;">${AVISO_BAJA}</p>
@@ -105,7 +116,7 @@ function cuerpoHtml(baseUrl) {
 </html>`;
 }
 
-const cuerpoTexto = () => [...PARRAFOS, "Un abrazo muy fuerte,\nFútbol Femenino Santa Ponça", "--\n" + AVISO_BAJA].join("\n\n");
+const cuerpoTexto = () => [SALUDO, ...CARTA, DESTACADO, ...CARTA_FINAL, DESPEDIDA, "Con todo nuestro cariño,\nFútbol Femenino Santa Ponça", "--\n" + AVISO_BAJA].join("\n\n");
 
 const json = (statusCode, datos) => ({ statusCode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) });
 

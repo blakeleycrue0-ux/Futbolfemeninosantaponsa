@@ -33,6 +33,7 @@
   margin: clamp(18px, 2.4vw, 28px) auto 0; max-width: 34em;
   font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.65; color: rgba(244,240,232,0.78);
 }
+.nav-escena__regalo { margin-top: clamp(20px, 2.4vw, 30px); }
 .nav-escena__foto {
   position: relative; z-index: 2; display: block;
   width: 100%; height: max(250px, 33vw); object-fit: cover; object-position: 50% 100%;

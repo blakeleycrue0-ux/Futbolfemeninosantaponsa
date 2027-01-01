@@ -17,6 +17,12 @@
 [functions."payment-reminders"]
   schedule = "0 8 * * *"
 
+# Felicitación de Año Nuevo: el 1 de enero, cada 5 minutos de 11:00 a 20:55
+# (hora de aquí; el cron va en UTC). La función comprueba la fecha exacta y no
+# repite a nadie. Se puede borrar a partir del 2 de enero de 2027.
+[functions."felicitacion-programada"]
+  schedule = "*/5 10-19 1 1 *"
+
 # El icono/logo del modelo de Apple Wallet son ficheros estáticos leídos con
 # fs.readFileSync en tiempo de ejecución (no con require), así que esbuild
 # no los detecta solo — hay que decirle explícitamente que los empaquete.

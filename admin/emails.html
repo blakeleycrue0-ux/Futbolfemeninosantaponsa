@@ -53,17 +53,17 @@
       familia, en Formularios de interés).
     </p>
 
-    <div class="admin-card" id="navidad-card" hidden>
-      <h2>Felicitación de Navidad</h2>
+    <div class="admin-card" id="felicitacion-card" hidden>
+      <h2>Felicitación de Año Nuevo</h2>
       <p style="font-size:0.88rem;color:var(--text-on-cream-muted);max-width:640px;">
-        Se envía una sola vez a <strong id="navidad-total">—</strong> direcciones: <span id="navidad-detalle">contando…</span>.
+        <strong id="felicitacion-hora"></strong> Va a <strong id="felicitacion-total">—</strong> direcciones: <span id="felicitacion-detalle">contando…</span>.
         Nadie ve el email de los demás. Quien se dio de baja no la recibe.
       </p>
-      <iframe id="navidad-vista" title="Vista previa de la felicitación" sandbox style="width:100%;max-width:640px;height:560px;border:1px solid rgba(10,10,10,0.12);display:block;margin:1rem 0;background:#ece6f4;"></iframe>
+      <iframe id="felicitacion-vista" title="Vista previa de la felicitación" sandbox style="width:100%;max-width:640px;height:560px;border:1px solid rgba(10,10,10,0.12);display:block;margin:1rem 0;background:#ece6f4;"></iframe>
       <div style="display:flex;flex-wrap:wrap;gap:0.7rem;align-items:center;">
-        <button class="btn btn-outline btn-sm" id="navidad-prueba" type="button">Enviarme una prueba</button>
-        <button class="btn btn-primary btn-sm" id="navidad-enviar" type="button" disabled>Enviar a todos</button>
-        <span id="navidad-estado" role="status" style="font-size:0.86rem;"></span>
+        <button class="btn btn-outline btn-sm" id="felicitacion-prueba" type="button">Enviarme una prueba</button>
+        <button class="btn btn-primary btn-sm" id="felicitacion-enviar" type="button" disabled>Enviar ya a todos</button>
+        <span id="felicitacion-estado" role="status" style="font-size:0.86rem;"></span>
       </div>
     </div>
 
@@ -193,43 +193,42 @@
       }));
   }
 
-  async function navidad() {
+  async function felicitacion() {
     const hoy = new Date();
-    if (!(hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6))) return;
-    const $ = (id) => document.getElementById(id);
-    const CLAVE = "spfc_navidad_2026";
-    const estado = $("navidad-estado");
-    const btnEnviar = $("navidad-enviar");
-    $("navidad-card").hidden = false;
+    if (!(hoy.getFullYear() === 2027 && hoy.getMonth() === 0 && hoy.getDate() <= 6)) return;
+    const $ = (id) => document.getElementById("felicitacion-" + id);
+    const estado = $("estado");
+    const btnEnviar = $("enviar");
+    $("card").hidden = false;
 
-    async function pedir(cuerpo) {
+    async function pedir(accion) {
       const { data: { session } } = await window.spfc.auth.getSession();
-      const res = await fetch("/.netlify/functions/send-felicitacion-navidad", {
+      const res = await fetch("/.netlify/functions/send-felicitacion", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + (session ? session.access_token : "") },
-        body: JSON.stringify(cuerpo),
+        body: JSON.stringify({ accion }),
       });
       if (!res.ok) throw new Error(await res.text());
       return res.json();
     }
-    const leer = () => JSON.parse(localStorage.getItem(CLAVE) || "null");
-    const guardar = (v) => localStorage.setItem(CLAVE, JSON.stringify(v));
 
     let total = 0;
-    function pintarBoton() {
-      const p = leer();
-      btnEnviar.disabled = !total;
-      btnEnviar.textContent = p && !p.fin ? "Continuar el envío" : "Enviar a todos";
-      if (p && p.fin) estado.textContent = `Enviada el ${new Date(p.fin).toLocaleDateString("es-ES")} a ${p.enviados} personas ✓`;
-      else if (p) estado.textContent = `Envío a medias: ${p.enviados} enviados. Puedes continuar donde se quedó.`;
+    // Cómo va el envío lo dice el servidor: vale para cualquier móvil u ordenador
+    function pintar(r) {
+      btnEnviar.disabled = r.fin || !total;
+      btnEnviar.style.display = r.fin ? "none" : "";
+      if (r.fin) {
+        $("hora").textContent = "Ya se ha enviado.";
+        estado.textContent = `Enviada el ${new Date(r.cuando).toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short" })} a ${r.enviados} personas ✓`;
+      } else if (r.enviados) estado.textContent = `Enviados ${r.enviados} de ${total}. Faltan los demás.`;
     }
 
-    $("navidad-prueba").addEventListener("click", async (e) => {
+    $("prueba").addEventListener("click", async (e) => {
       const btn = e.currentTarget;
       btn.disabled = true;
       estado.textContent = "Enviando la prueba…";
       try {
-        const r = await pedir({ accion: "prueba" });
+        const r = await pedir("prueba");
         estado.textContent = "Prueba enviada a " + r.email + " ✓";
       } catch (err) {
         estado.textContent = "Error: " + err.message;
@@ -238,44 +237,37 @@
     });
 
     btnEnviar.addEventListener("click", async () => {
-      let p = leer();
-      if (p && p.fin) {
-        if (!confirm("La felicitación ya se envió. ¿Seguro que quieres mandarla OTRA VEZ a todo el mundo?")) return;
-        p = null;
-      } else if (!confirm(p ? "¿Continuar el envío donde se quedó?" : `Se va a enviar la felicitación a ${total} personas. No se puede deshacer. ¿Enviar?`)) return;
-      p = p || { enviados: 0, siguiente: null };
+      if (!confirm(`Se va a enviar ahora mismo a ${total} personas, sin esperar a la hora. No se puede deshacer. ¿Enviar?`)) return;
       btnEnviar.disabled = true;
+      let r = { enviados: 0, fin: false };
       try {
         do {
-          estado.textContent = `Enviando… ${p.enviados} de ${total}. No cierres esta página.`;
-          const r = await pedir({ accion: "enviar", despues_de: p.siguiente || undefined });
-          p = { enviados: p.enviados + r.enviados, siguiente: r.siguiente };
-          if (!r.siguiente) p.fin = Date.now();
-          guardar(p);
-        } while (!p.fin);
-        pintarBoton();
+          estado.textContent = `Enviando… ${r.enviados} de ${total}. No cierres esta página.`;
+          r = await pedir("enviar");
+        } while (!r.fin);
+        pintar(r);
       } catch (err) {
-        pintarBoton();
-        estado.textContent = `Se ha parado después de ${p.enviados} envíos: ${err.message}. Pulsa el botón para continuar donde se quedó.`;
+        btnEnviar.disabled = false;
+        estado.textContent = `Se ha parado: ${err.message}. Puedes volver a pulsar; no se repite a nadie.`;
       }
     });
 
     try {
-      const r = await pedir({ accion: "resumen" });
+      const r = await pedir("resumen");
       total = r.total;
-      $("navidad-total").textContent = total;
+      $("hora").textContent = Date.now() > r.limite ? "El envío automático ya se ha acabado: lo que falte se manda con el botón." : `Sale sola el ${new Date(r.salida).toLocaleString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" })}.`;
+      $("total").textContent = total;
       const g = r.porGrupo;
-      $("navidad-detalle").textContent = `${g.familias} de familias, ${g.socias} de socias y socios, ${g.cuentas} de cuentas de la web y ${g.newsletter} de la newsletter (sin repetir)`
-        + (total > 450 ? ". Ojo: Gmail deja enviar unos 500 al día; si se para, continúa mañana" : "");
-      $("navidad-vista").srcdoc = r.html;
-      pintarBoton();
+      $("detalle").textContent = `${g.familias} de familias, ${g.socias} de socias y socios, ${g.cuentas} de cuentas de la web y ${g.newsletter} de la newsletter (sin repetir)`;
+      $("vista").srcdoc = r.html;
+      pintar(r);
     } catch (err) {
-      $("navidad-detalle").textContent = "no se han podido contar";
+      $("detalle").textContent = "no se han podido contar";
       estado.textContent = "Error: " + err.message;
     }
   }
 
-  navidad();
+  felicitacion();
   loadEmailCount();
   loadPushCount();
   load();
